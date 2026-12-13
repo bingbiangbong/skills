@@ -1,11 +1,11 @@
 {
-  "name": "BingBiangBong-skills",
+  "name": "bingbiangbong-skills",
   "version": "0.3.2",
   "description": "BingBiangBong's agent skills for research and engineering, based on the skills of Matt Pocock and others.",
   "author": {
     "name": "BingBiangBong"
   },
-  "repository": "https://github.com/BingBiangBong/skills",
+  "repository": "https://github.com/bingbiangbong/skills",
   "license": "MIT",
   "keywords": [
     "research",

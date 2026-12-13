@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Every command for running bingbiangbong/skills: branch model, shipping feature branches into custom, merging Matt Pocock's upstream updates, tagging releases, and installing in Claude Code, Codex, or with the skills CLI.">
+  <title>BingBiangBong Fork Guide</title>
+  <style>
+    :root { --paper:#f7f6f2; --card:#fffefa; --ink:#202b32; --muted:#5d6970; --line:#dedfd7; --green:#286451; --pale:#e8eee5; --dark:#162d29; --gold:#b78f46; --warn-bg:#f7efdf; --warn-line:#c99a45; --red:#9b3b2e; --red-bg:#f6e7e3; --radius:18px; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:26px; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.75 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    a { color:var(--green); text-underline-offset:4px; }
+    a:hover { text-decoration-thickness:2px; }
+    button { font:inherit; }
+    .skip { position:absolute; top:-80px; left:20px; padding:10px 18px; background:white; z-index:10; }
+    .skip:focus { top:10px; }
+    .topbar { max-width:1360px; margin:auto; padding:27px 48px; display:flex; justify-content:space-between; align-items:center; gap:20px; border-bottom:1px solid var(--line); }
+    .brand { color:var(--ink); font-weight:750; font-size:16px; letter-spacing:-.4px; text-decoration:none; }
+    .brand-mark { display:inline-grid; place-items:center; width:28px; height:28px; margin-right:10px; border:1px solid var(--green); border-radius:8px; color:var(--green); font-size:18px; }
+    .top-meta { display:flex; align-items:center; gap:20px; font-size:12px; color:var(--muted); }
+    .print-button { border:1px solid var(--line); border-radius:100px; padding:7px 15px; background:transparent; color:var(--ink); cursor:pointer; }
+    .print-button:hover { background:var(--pale); }
+    .hero { max-width:1264px; margin:0 auto; padding:70px 48px 50px; }
+    .eyebrow { font-size:11px; font-weight:750; letter-spacing:2px; text-transform:uppercase; color:var(--green); }
+    h1,h2,h3,h4,p { margin-top:0; }
+    h1 { font-family:Georgia,"Times New Roman",serif; font-weight:400; font-size:clamp(40px,6vw,74px); letter-spacing:-2.5px; line-height:1.08; max-width:900px; margin:18px 0 24px; }
+    h1 em { color:var(--green); font-weight:400; }
+    .hero-intro { color:var(--muted); max-width:760px; font-size:18px; line-height:1.8; }
+    .overview { margin-top:36px; display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--card); }
+    .overview-item { padding:19px 24px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); min-width:0; }
+    .overview-item:nth-child(3n) { border-right:0; }
+    .overview-item:nth-last-child(-n+3) { border-bottom:0; }
+    .overview-label { display:block; color:var(--muted); font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:5px; }
+    .overview-value { display:block; font-size:14px; font-weight:650; overflow-wrap:anywhere; }
+    .overview-value small { display:block; font-weight:400; color:var(--muted); font-size:12px; }
+    .name-switch { display:none; margin-top:18px; align-items:center; gap:12px; flex-wrap:wrap; font-size:13px; color:var(--muted); }
+    .js .name-switch { display:flex; }
+    .seg { display:inline-flex; border:1px solid var(--line); border-radius:99px; overflow:hidden; background:var(--card); }
+    .seg button { border:0; background:transparent; padding:6px 14px; cursor:pointer; color:var(--ink); font-size:13px; }
+    .seg button[aria-pressed="true"] { background:var(--green); color:#fff; }
+    .seg button + button { border-left:1px solid var(--line); }
+    .snapshot { margin:12px 0 0; }
+    .layout { max-width:1264px; margin:auto; padding:0 48px 90px; display:grid; grid-template-columns:215px minmax(0,1fr); gap:55px; align-items:start; }
+    aside { position:sticky; top:24px; padding-top:10px; max-height:calc(100vh - 40px); overflow:auto; }
+    .nav-title { font-size:10px; text-transform:uppercase; letter-spacing:1.8px; color:var(--muted); font-weight:750; margin-bottom:12px; }
+    nav a { display:block; text-decoration:none; color:var(--muted); font-size:13px; padding:6px 0; line-height:1.45; }
+    nav a:hover { color:var(--green); }
+    nav .number { color:#8c968e; display:inline-block; width:27px; font-size:11px; }
+    .aside-note { margin-top:22px; padding-top:18px; border-top:1px solid var(--line); font-size:12px; color:var(--muted); line-height:1.6; }
+    main { min-width:0; }
+    section { padding:35px 0 38px; border-top:1px solid var(--line); }
+    .section-heading { display:flex; align-items:baseline; gap:15px; margin-bottom:17px; }
+    .step-number { font-size:11px; color:var(--green); font-weight:750; letter-spacing:1px; flex-shrink:0; }
+    h2 { font-family:Georgia,"Times New Roman",serif; font-weight:400; font-size:32px; line-height:1.25; letter-spacing:-.7px; margin:0; }
+    h3 { font-size:17px; margin:30px 0 10px; }
+    h4 { font-size:15px; margin:0 0 6px; }
+    p { margin-bottom:16px; }
+    ul,ol { padding-left:23px; margin:14px 0 20px; }
+    li { padding-left:3px; margin:7px 0; }
+    code { font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; font-size:.84em; background:#eaece5; padding:2px 5px; border-radius:4px; overflow-wrap:anywhere; }
+    .code-block { margin:14px 0 20px; border-radius:12px; overflow:hidden; background:var(--dark); color:#edf1e8; }
+    .code-header { display:flex; justify-content:space-between; align-items:center; padding:9px 17px; background:rgba(255,255,255,.045); border-bottom:1px solid rgba(255,255,255,.09); color:#bacabf; font-size:10px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; gap:15px; }
+    .copy { display:none; color:#dce9df; background:transparent; border:1px solid #567168; border-radius:5px; padding:3px 9px; font-size:11px; letter-spacing:0; text-transform:none; cursor:pointer; }
+    .js .copy { display:block; }
+    .copy:hover { background:#304d42; }
+    pre { margin:0; padding:18px 20px; overflow-x:auto; line-height:1.8; font-size:13px; tab-size:2; }
+    pre code { padding:0; border-radius:0; font-size:inherit; color:inherit; background:none; white-space:pre; overflow-wrap:normal; }
+    pre .c { color:#93ab9e; }
+    .table-wrap { overflow-x:auto; margin:18px 0; border:1px solid var(--line); border-radius:11px; background:var(--card); }
+    table { width:100%; border-collapse:collapse; font-size:13px; line-height:1.6; }
+    th { padding:12px 16px; color:var(--muted); background:#eeefe8; text-align:left; font-size:10px; text-transform:uppercase; letter-spacing:1px; white-space:nowrap; }
+    td { padding:12px 16px; border-top:1px solid var(--line); vertical-align:top; }
+    td code { white-space:nowrap; overflow-wrap:normal; }
+    td.wrap code { white-space:normal; overflow-wrap:anywhere; }
+    .callout { border-left:3px solid var(--green); background:var(--pale); padding:16px 20px; border-radius:0 10px 10px 0; margin:20px 0; font-size:14px; }
+    .callout p:last-child, .callout ul:last-child { margin-bottom:0; }
+    .callout strong { color:var(--green); }
+    .callout.warn { border-left-color:var(--warn-line); background:var(--warn-bg); }
+    .callout.warn strong { color:#7d5a1c; }
+    .callout.danger { border-left-color:var(--red); background:var(--red-bg); }
+    .callout.danger strong { color:var(--red); }
+    .small { color:var(--muted); font-size:13px; }
+    .badge { display:inline-block; font-size:10px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; border-radius:99px; padding:2px 9px; vertical-align:2px; margin-left:8px; border:1px solid var(--line); color:var(--muted); background:var(--card); }
+    .badge.once { border-color:#b7cbbf; color:var(--green); }
+    .badge.high { border-color:#e0b8ae; color:var(--red); background:var(--red-bg); }
+    .badge.med { border-color:#e2cfa5; color:#7d5a1c; background:var(--warn-bg); }
+    .badge.low { color:var(--muted); }
+    ol.steps { list-style:none; counter-reset:step; padding-left:0; margin:22px 0; }
+    ol.steps > li { counter-increment:step; position:relative; padding:0 0 8px 46px; margin:0 0 18px; }
+    ol.steps > li::before { content:counter(step); position:absolute; left:0; top:-1px; width:30px; height:30px; border-radius:50%; border:1px solid var(--green); color:var(--green); display:grid; place-items:center; font-size:13px; font-weight:700; background:var(--card); }
+    ol.steps > li::after { content:""; position:absolute; left:15px; top:34px; bottom:0; width:1px; background:var(--line); }
+    ol.steps > li:last-child::after { display:none; }
+    .answer { border:1px solid var(--green); background:var(--card); border-radius:var(--radius); padding:20px 24px; margin:6px 0 22px; }
+    .answer p { margin-bottom:8px; }
+    .answer p:last-child { margin-bottom:0; }
+    .answer .big { font-size:18px; font-weight:650; }
+    .diagram { margin:22px 0; border:1px solid var(--line); border-radius:var(--radius); background:var(--card); padding:12px; }
+    .diagram-scroll { overflow-x:auto; }
+    .diagram svg { display:block; width:100%; min-width:680px; height:auto; }
+    .diagram figcaption { font-size:12px; color:var(--muted); padding:8px 8px 2px; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:18px 0; }
+    .card { border:1px solid var(--line); background:var(--card); border-radius:12px; padding:16px 18px; font-size:14px; }
+    .card p:last-child, .card ul:last-child { margin-bottom:0; }
+    .card ul { margin:6px 0 0; }
+    .checklist { padding:20px 24px; border:1px solid var(--line); background:var(--card); border-radius:var(--radius); margin:22px 0; }
+    .checklist h3 { margin-top:0; }
+    .checklist ul, .checklist ol { margin-bottom:0; }
+    .references { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:20px; }
+    .reference { display:block; padding:15px 17px; border:1px solid var(--line); border-radius:10px; text-decoration:none; font-size:13px; background:var(--card); line-height:1.55; }
+    .reference span { display:block; color:var(--muted); font-size:11px; margin-top:4px; }
+    .reference:hover { border-color:var(--green); }
+    footer { border-top:1px solid var(--line); padding:24px 48px; max-width:1360px; margin:auto; display:flex; justify-content:space-between; gap:16px; font-size:11px; color:var(--muted); }
+    :focus-visible { outline:3px solid var(--gold); outline-offset:4px; }
+    @media (max-width:980px) { .layout { gap:30px; grid-template-columns:180px minmax(0,1fr); } .overview-item { padding:16px 18px; } }
+    @media (max-width:740px) {
+      .topbar { padding:18px 16px; } .top-meta>span { display:none; }
+      .hero { padding:40px 16px 28px; } h1 { letter-spacing:-1.5px; }
+      .hero-intro { font-size:16px; }
+      .overview { grid-template-columns:1fr 1fr; margin-top:26px; }
+      .overview-item { border-right:1px solid var(--line)!important; border-bottom:1px solid var(--line)!important; }
+      .overview-item:nth-child(2n) { border-right:0!important; }
+      .overview-item:nth-last-child(-n+2) { border-bottom:0!important; }
+      .layout { display:block; padding:0 16px 50px; } aside { position:static; padding:0 0 22px; max-height:none; }
+      nav { display:flex; flex-wrap:wrap; gap:4px 16px; } nav a { padding:3px 0; } .aside-note { display:none; }
+      h2 { font-size:27px; } section { padding-top:28px; } .references, .grid-2 { grid-template-columns:1fr; }
+      ol.steps > li { padding-left:40px; }
+      table.stack thead { display:none; }
+      table.stack tr { display:block; border-top:1px solid var(--line); padding:8px 0; }
+      table.stack tr:first-child { border-top:0; }
+      table.stack td { display:block; border-top:0; padding:5px 16px; }
+      table.stack td:first-child { font-weight:600; }
+      table.issues td:last-child::before { content:"Fix: "; color:var(--muted); font-weight:400; }
+      footer { padding:22px 16px; flex-direction:column; } pre { font-size:12px; padding:15px; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+    @media print {
+      body { background:white; font-size:10.5pt; color:#111; } .topbar,.hero,.layout { max-width:none; padding:0; }
+      .topbar { padding-bottom:12px; } .hero { padding:22px 0; } h1 { font-size:34pt; }
+      .layout { display:block; } aside,.print-button,.copy,.skip,.name-switch { display:none!important; }
+      .hero-intro { font-size:12pt; } h2 { font-size:21pt; }
+      section { padding:18px 0; } h2,h3,h4,.section-heading { break-after:avoid; }
+      .code-block,.callout,.table-wrap,.reference,.diagram,.card,ol.steps > li { break-inside:avoid; }
+      .code-block { background:#f2f2f2; color:#111; border:1px solid #ccc; }
+      .code-header { background:#e8e8e8; color:#333; } pre { white-space:pre-wrap; font-size:8.5pt; } pre .c { color:#555; }
+      pre code { white-space:pre-wrap; } footer { padding:15px 0; } a { color:inherit; }
+      .diagram svg { min-width:0; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#guide">Skip to the guide</a>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">↗</span>bingbiangbong-skill</a>
+    <div class="top-meta"><span>Fork maintenance field guide</span><button class="print-button" type="button" id="print-guide">Print / Save PDF</button></div>
+  </header>
+
+  <div class="hero">
+    <div class="eyebrow">Branch · Ship · Sync · Release · Install</div>
+    <h1>Your skills.<br>Your branches. <em>Your releases.</em></h1>
+    <p class="hero-intro">Everything you need to run <a href="https://github.com/bingbiangbong/skills">bingbiangbong/skills</a>, your fork of Matt Pocock’s skills with its own plugin identity. This guide covers which branch merges into which, every command for shipping <code>feature/research-skills</code>, how to merge Matt’s updates, how to tag releases, and how to install in Claude Code, Codex, or with the skills CLI.</p>
+
+    <div class="overview" aria-label="Repository facts">
+      <div class="overview-item"><span class="overview-label">Repository</span><span class="overview-value">bingbiangbong/skills<small>public fork of mattpocock/skills</small></span></div>
+      <div class="overview-item"><span class="overview-label">Default and stable branch</span><span class="overview-value">custom<small>what every installer reads</small></span></div>
+      <div class="overview-item"><span class="overview-label">Working branch</span><span class="overview-value">feature/research-skills<small>merges into custom</small></span></div>
+      <div class="overview-item"><span class="overview-label">Plugin</span><span class="overview-value"><span class="v-plugin">BingBiangBong-skills</span> · 0.3.2<small>.claude-plugin/plugin.json</small></span></div>
+      <div class="overview-item"><span class="overview-label">Marketplace</span><span class="overview-value">BingBiangBong<small>.claude-plugin/marketplace.json</small></span></div>
+      <div class="overview-item"><span class="overview-label">Install id</span><span class="overview-value"><span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong<small>skills appear as <span class="v-plugin">BingBiangBong-skills</span>:tdd</small></span></div>
+    </div>
+
+    <div class="name-switch" role="group" aria-label="Plugin name used in commands">
+      <span>Plugin name used in every command:</span>
+      <span class="seg">
+        <button type="button" data-plugin-name="BingBiangBong-skills" aria-pressed="true">BingBiangBong-skills (current)</button>
+        <button type="button" data-plugin-name="bingbiangbong-skills" aria-pressed="false">bingbiangbong-skills (after step 03.3)</button>
+      </span>
+    </div>
+    <p class="small snapshot">Facts checked on 25 November 2026 against your local clone, the GitHub fork, Claude Code 2.1.332, codex-cli 0.172.0, and gh 2.45. Commands are written for this machine’s clone at <code>~/Downloads/skills</code>; run them from the repository root.</p>
+  </div>
+
+  <div class="layout">
+    <aside aria-label="Guide navigation">
+      <div class="nav-title">In this guide</div>
+      <nav>
+        <a href="#fix-first"><span class="number">00</span>Fix these first</a>
+        <a href="#branches"><span class="number">01</span>Branch map</a>
+        <a href="#setup"><span class="number">02</span>One-time setup</a>
+        <a href="#ship"><span class="number">03</span>Ship feature/research-skills</a>
+        <a href="#daily"><span class="number">04</span>Everyday feature work</a>
+        <a href="#customize"><span class="number">05</span>Change skills safely</a>
+        <a href="#test"><span class="number">06</span>Test locally</a>
+        <a href="#upstream"><span class="number">07</span>Merge Matt’s updates</a>
+        <a href="#release"><span class="number">08</span>Release a version</a>
+        <a href="#install"><span class="number">09</span>Install and update</a>
+        <a href="#github"><span class="number">10</span>GitHub housekeeping</a>
+        <a href="#recover"><span class="number">11</span>Undo and troubleshoot</a>
+        <a href="#cheatsheet"><span class="number">12</span>Command cheat sheet</a>
+        <a href="#references"><span class="number">↗</span>References</a>
+      </nav>
+      <p class="aside-note">Works offline in any browser. Copy buttons copy the whole block, including <code>#</code> comments, which shells ignore. Replace anything in <code>&lt;angle brackets&gt;</code> before running.</p>
+    </aside>
+
+    <main id="guide">
+
+      <!-- 00 -->
+      <section id="fix-first" aria-labelledby="fix-first-heading">
+        <div class="section-heading"><span class="step-number">00 /</span><h2 id="fix-first-heading">Fix these first</h2></div>
+        <p>I checked the repository, the GitHub fork, and this machine’s installed plugins. These are the findings that affect the rest of the guide, most urgent first.</p>
+        <div class="table-wrap"><table class="stack issues">
+          <thead><tr><th>Finding</th><th>Why it matters</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td class="wrap"><span class="badge high">High</span><br>The <code>upstream</code> remote URL is <code>https://github.com/mattpocock/skills.gi</code> (the final <code>t</code> is missing).</td><td>Every <code>git fetch upstream</code> fails, so you cannot merge any of Matt’s updates.</td><td><a href="#s02-1">Step 02.1</a></td></tr>
+            <tr><td class="wrap"><span class="badge high">High</span><br>Matt’s plugin <code>mattpocock-skills@claude-plugins-official</code> (1.3.1) is installed for your user.</td><td>Installing your fork as well gives you every skill twice: <code>mattpocock-skills:tdd</code> and <code><span class="v-plugin">BingBiangBong-skills</span>:tdd</code>.</td><td><a href="#s09-1">Step 09.1</a></td></tr>
+            <tr><td class="wrap"><span class="badge med">Medium</span><br><code>custom</code> still contains Matt’s identity (<code>mattpocock-skills@mattpocock</code>). Your rename exists only on <code>feature/research-skills</code>.</td><td>Installing from <code>bingbiangbong/skills</code> today gives you Matt’s plugin name, not yours. Merge first, then install.</td><td><a href="#ship">Section 03</a></td></tr>
+            <tr><td class="wrap"><span class="badge med">Medium</span><br>Two changes are staged but not committed on <code>feature/research-skills</code>: <code>marketplace.json</code> (owner URL removed) and this guide file.</td><td>They exist only on this machine.</td><td><a href="#s03-2">Steps 03.2 to 03.6</a></td></tr>
+            <tr><td class="wrap"><span class="badge med">Medium</span><br>The plugin name <code>BingBiangBong-skills</code> is not kebab-case.</td><td><code>claude plugin validate . --strict</code> warns about it and exits 1. Claude Code accepts the name, but Claude.ai marketplace sync requires lowercase letters, digits, and hyphens. Renaming is cheapest now, before anyone installs it.</td><td><a href="#s03-3">Step 03.3</a></td></tr>
+            <tr><td class="wrap"><span class="badge low">Later</span><br>The inherited <code>Release</code> and <code>Check</code> workflows trigger on pushes to <code>main</code>. Actions are allowed on the fork, but no workflow has run yet.</td><td>If they start running, <code>Release</code> would version Matt’s changesets on your mirror branch and open PRs there.</td><td><a href="#s10-1">Step 10.1</a></td></tr>
+            <tr><td class="wrap"><span class="badge low">Later</span><br><code>README.md</code> and <code>.agents/install-block.md</code> still give Matt’s install commands. <code>package.json</code> and <code>.changeset/config.json</code> still name <code>mattpocock</code>. <code>package.json</code> says 1.3.2 and <code>plugin.json</code> says 0.3.2.</td><td>Readers of your README install Matt’s plugin. The version gap only matters if you adopt changesets.</td><td><a href="#s10-2">Steps 10.2 and 10.3</a></td></tr>
+          </tbody>
+        </table></div>
+        <div class="callout"><p><strong>Already in good shape.</strong> <code>custom</code> is the GitHub default branch, and <code>origin/HEAD</code> points to it. The <code>plugin.json</code> <code>skills</code> array matches all 27 promoted skill folders. The plugin name agrees between <code>plugin.json</code> and <code>marketplace.json</code>. <code>main</code>, <code>custom</code>, and Matt’s <code>main</code> are all at <code>6f7f783</code>, so there is nothing to sync yet. There are no tags yet, so your first release will be the first tag.</p></div>
+      </section>
+
+      <!-- 01 -->
+      <section id="branches" aria-labelledby="branches-heading">
+        <div class="section-heading"><span class="step-number">01 /</span><h2 id="branches-heading">The branch map: what merges into what</h2></div>
+        <div class="answer">
+          <p class="big"><code>feature/research-skills</code> merges into <code>custom</code>, through a pull request inside your own fork.</p>
+          <p>Nothing of yours ever goes into <code>main</code>. <code>main</code> only mirrors Matt’s <code>main</code>. Matt’s changes reach <code>custom</code> through a temporary <code>sync/…</code> branch. Releases are tags on <code>custom</code>.</p>
+        </div>
+
+        <figure class="diagram">
+          <div class="diagram-scroll">
+            <svg viewBox="0 0 1000 392" role="img" aria-labelledby="map-title map-desc" font-family="system-ui,-apple-system,'Segoe UI',sans-serif">
+              <title id="map-title">Branch map for bingbiangbong/skills</title>
+              <desc id="map-desc">Matt's main fast-forwards into your main mirror. A sync branch made from custom merges Matt's main and returns to custom through a pull request with a merge commit. Feature branches start from custom and return to custom through a pull request. Releases are tags on custom that users install.</desc>
+              <defs>
+                <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#286451"/></marker>
+                <marker id="arw-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a958d"/></marker>
+              </defs>
+              <!-- nodes -->
+              <rect x="24" y="24" width="180" height="64" rx="11" fill="#f1f1ec" stroke="#a9b1a9" stroke-dasharray="5 4"/>
+              <text x="114" y="51" text-anchor="middle" font-size="14" font-weight="650" fill="#202b32">mattpocock/skills</text>
+              <text x="114" y="70" text-anchor="middle" font-size="11.5" fill="#5d6970">main · Matt’s repo</text>
+
+              <rect x="320" y="24" width="196" height="64" rx="11" fill="#fffefa" stroke="#c9cbc2"/>
+              <text x="418" y="51" text-anchor="middle" font-size="14" font-weight="650" fill="#202b32">main</text>
+              <text x="418" y="70" text-anchor="middle" font-size="11.5" fill="#5d6970">your mirror · never commit</text>
+
+              <rect x="320" y="168" width="196" height="64" rx="11" fill="#fffefa" stroke="#c9cbc2"/>
+              <text x="418" y="195" text-anchor="middle" font-size="14" font-weight="650" fill="#202b32">sync/upstream-DATE</text>
+              <text x="418" y="214" text-anchor="middle" font-size="11.5" fill="#5d6970">made from custom · temporary</text>
+
+              <rect x="616" y="168" width="196" height="64" rx="11" fill="#162d29" stroke="#162d29"/>
+              <text x="714" y="195" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">custom</text>
+              <text x="714" y="214" text-anchor="middle" font-size="11.5" fill="#bcd0c4">stable · default branch</text>
+
+              <rect x="876" y="168" width="110" height="64" rx="11" fill="#e8eee5" stroke="#286451"/>
+              <text x="931" y="195" text-anchor="middle" font-size="13" font-weight="650" fill="#202b32">Release tag</text>
+              <text x="931" y="214" text-anchor="middle" font-size="11" fill="#5d6970">users install</text>
+
+              <rect x="616" y="312" width="196" height="64" rx="11" fill="#fffefa" stroke="#286451"/>
+              <text x="714" y="339" text-anchor="middle" font-size="14" font-weight="650" fill="#202b32">feature/research-skills</text>
+              <text x="714" y="358" text-anchor="middle" font-size="11.5" fill="#5d6970">your work · made from custom</text>
+
+              <!-- arrows -->
+              <line x1="206" y1="56" x2="316" y2="56" stroke="#8a958d" stroke-width="1.6" marker-end="url(#arw-m)"/>
+              <text x="261" y="46" text-anchor="middle" font-size="11" fill="#5d6970">fast-forward</text>
+
+              <line x1="418" y1="90" x2="418" y2="164" stroke="#8a958d" stroke-width="1.6" marker-end="url(#arw-m)"/>
+              <text x="430" y="123" font-size="11" fill="#5d6970">git merge</text>
+              <text x="430" y="138" font-size="11" fill="#5d6970">upstream/main</text>
+
+              <line x1="518" y1="200" x2="612" y2="200" stroke="#286451" stroke-width="2" marker-end="url(#arw)"/>
+              <text x="565" y="190" text-anchor="middle" font-size="11" font-weight="650" fill="#286451">PR</text>
+              <text x="565" y="219" text-anchor="middle" font-size="11" fill="#286451">merge commit</text>
+
+              <line x1="814" y1="200" x2="872" y2="200" stroke="#286451" stroke-width="2" marker-end="url(#arw)"/>
+              <text x="843" y="190" text-anchor="middle" font-size="11" fill="#286451">tag</text>
+
+              <line x1="690" y1="234" x2="690" y2="308" stroke="#8a958d" stroke-width="1.6" marker-end="url(#arw-m)"/>
+              <text x="680" y="275" text-anchor="end" font-size="11" fill="#5d6970">git switch -c</text>
+
+              <line x1="738" y1="310" x2="738" y2="236" stroke="#286451" stroke-width="2" marker-end="url(#arw)"/>
+              <text x="750" y="268" font-size="11" font-weight="650" fill="#286451">PR</text>
+              <text x="750" y="283" font-size="11" fill="#286451">merge commit</text>
+
+              <!-- never rules -->
+              <text x="24" y="318" font-size="12" font-weight="700" fill="#9b3b2e">Never</text>
+              <text x="24" y="338" font-size="12" fill="#5d6970">✕  merge feature or sync branches into main</text>
+              <text x="24" y="357" font-size="12" fill="#5d6970">✕  rebase or force-push custom</text>
+              <text x="24" y="376" font-size="12" fill="#5d6970">✕  squash-merge a sync PR</text>
+            </svg>
+          </div>
+          <figcaption>Green arrows are pull requests inside bingbiangbong/skills. Grey arrows are local Git operations.</figcaption>
+        </figure>
+
+        <div class="table-wrap"><table class="stack">
+          <thead><tr><th>Branch</th><th>Purpose</th><th>Rules</th></tr></thead>
+          <tbody>
+            <tr><td><code>upstream/main</code></td><td>Matt’s repository, a read-only remote. The source of his improvements.</td><td>You only fetch it.</td></tr>
+            <tr><td><code>main</code></td><td>An exact mirror of <code>upstream/main</code> in your fork, so you can browse Matt’s current state on GitHub.</td><td>Never commit to it, and never merge your work into it. Update it only by fast-forward (<a href="#s07-1">07.1</a>).</td></tr>
+            <tr><td><code>custom</code></td><td>Your stable, released version and the GitHub default branch. Every install command reads it.</td><td>Changes arrive only through merged PRs (feature, sync, release). Never rebase or force-push it.</td></tr>
+            <tr><td><code>feature/research-skills</code><br><code>feature/&lt;topic&gt;</code></td><td>Where you develop.</td><td>Create from <code>custom</code>, then open a PR back into <code>custom</code>.</td></tr>
+            <tr><td><code>sync/upstream-YYYY-MM-DD</code></td><td>A temporary branch where Matt’s changes meet yours for review.</td><td>Create from <code>custom</code>, merge <code>upstream/main</code> into it, and open a PR into <code>custom</code>. Merge it with a <strong>merge commit</strong>, then delete it.</td></tr>
+            <tr><td><code>release/X.Y.Z</code> (optional)</td><td>A version bump only.</td><td>Open a PR into <code>custom</code>, then tag <code>custom</code>.</td></tr>
+            <tr><td>Tag <code><span class="v-plugin">BingBiangBong-skills</span>--vX.Y.Z</code></td><td>A release. Created by <code>claude plugin tag</code>.</td><td>Only on <code>custom</code>. Push one tag at a time, never with <code>--tags</code>.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="small">A PR and a local merge produce the same Git history. A PR gives you one more look at the full diff, plus a record on GitHub. If you prefer local merges, see <a href="#s03-9">03.9</a>.</p>
+      </section>
+
+      <!-- 02 -->
+      <section id="setup" aria-labelledby="setup-heading">
+        <div class="section-heading"><span class="step-number">02 /</span><h2 id="setup-heading">One-time setup on this machine</h2></div>
+        <ol class="steps">
+          <li id="s02-1">
+            <h4>02.1 · Fix the upstream remote <span class="badge once">once</span></h4>
+            <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>cd ~/Downloads/skills
+git remote set-url upstream https://github.com/mattpocock/skills.git
+git fetch upstream
+git remote -v</code></pre></div>
+            <p class="small">Expected: <code>origin</code> is <code>git@github.com:bingbiangbong/skills.git</code>, and <code>upstream</code> ends in <code>skills.git</code>.</p>
+          </li>
+          <li id="s02-2">
+            <h4>02.2 · Keep Matt’s tags out of your repository <span class="badge once">once</span></h4>
+            <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git config remote.upstream.tagOpt --no-tags</code></pre></div>
+            <p class="small">Matt tags his releases <code>v1.3.2</code>, <code>v1.3.1</code>, and so on. With this setting, <code>git fetch upstream</code> stops copying those tags, so they can never be pushed to your fork by accident.</p>
+          </li>
+          <li id="s02-3">
+            <h4>02.3 · Point the GitHub CLI at your fork <span class="badge once">once</span></h4>
+            <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>gh repo set-default bingbiangbong/skills
+gh repo set-default --view</code></pre></div>
+            <p class="small">In a fork, <code>gh pr create</code> otherwise offers <code>mattpocock/skills</code> as the base. Every command in this guide also passes <code>-R bingbiangbong/skills</code>, to be explicit.</p>
+          </li>
+          <li id="s02-4">
+            <h4>02.4 · Helpful Git settings for recurring merges <span class="badge once">optional</span></h4>
+            <div class="code-block"><div class="code-header"><span>Terminal · this repository only</span><button class="copy" type="button">Copy</button></div><pre><code>git config rerere.enabled true        <span class="c"># remember how you resolved a conflict, reuse it next time</span>
+git config merge.conflictStyle zdiff3 <span class="c"># show the common ancestor inside conflict markers</span>
+git config pull.ff only               <span class="c"># git pull refuses to create surprise merges</span></code></pre></div>
+          </li>
+          <li id="s02-5">
+            <h4>02.5 · Verify the state</h4>
+            <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git fetch --all --prune
+git branch -vv
+git log --oneline -1 upstream/main
+git log --oneline --graph --decorate -12 --all</code></pre></div>
+          </li>
+          <li id="s02-6">
+            <h4>02.6 · On another computer: fresh clone <span class="badge once">per machine</span></h4>
+            <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git clone git@github.com:bingbiangbong/skills.git
+cd skills                              <span class="c"># the clone checks out custom, the default branch</span>
+git remote add upstream https://github.com/mattpocock/skills.git
+git config remote.upstream.tagOpt --no-tags
+git fetch upstream
+gh repo set-default bingbiangbong/skills
+git switch feature/research-skills     <span class="c"># only if you want to continue that branch there</span></code></pre></div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 03 -->
+      <section id="ship" aria-labelledby="ship-heading">
+        <div class="section-heading"><span class="step-number">03 /</span><h2 id="ship-heading">Ship feature/research-skills into custom</h2></div>
+        <p><strong>Where you are now:</strong> on <code>feature/research-skills</code>, which is one commit ahead of <code>custom</code> (<code>3a13443 change skill name</code>), with two staged changes. These steps take that work into <code>custom</code> so installs pick it up.</p>
+        <ol class="steps">
+          <li id="s03-1">
+            <h4>03.1 · See exactly what will ship</h4>
+            <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git switch feature/research-skills
+git status -sb
+git diff --cached                        <span class="c"># staged, not yet committed</span>
+git log --oneline origin/custom..HEAD    <span class="c"># commits that custom does not have</span>
+git diff --stat origin/custom...HEAD     <span class="c"># files your commits change relative to custom</span></code></pre></div>
+          </li>
+          <li id="s03-2">
+            <h4>03.2 · Decide whether this guide lives in the repository</h4>
+            <p>It is staged right now. Either commit it with your changes (do nothing here), or keep it as a local-only file:</p>
+            <div class="code-block"><div class="code-header"><span>Terminal · keep the guide local only</span><button class="copy" type="button">Copy</button></div><pre><code>git restore --staged bingbiangbong-skill.html
+echo "bingbiangbong-skill.html" &gt;&gt; .git/info/exclude
+git status -sb                           <span class="c"># the file no longer appears</span></code></pre></div>
+            <p class="small">Committing it is harmless: the plugin ships the repository folder, and the skills CLI only copies skill folders. Excluding it keeps your fork’s diff against Matt smaller, and <code>claude plugin tag</code> needs a clean working tree.</p>
+          </li>
+          <li id="s03-3">
+            <h4>03.3 · Rename the plugin to kebab-case <span class="badge med">recommended</span></h4>
+            <p>Do this before the first release, while nobody has installed it. It changes only the plugin name. The marketplace name <code>BingBiangBong</code> stays the same.</p>
+            <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>sed -i 's/"name": "BingBiangBong-skills"/"name": "bingbiangbong-skills"/' \
+  .claude-plugin/plugin.json .claude-plugin/marketplace.json
+grep -n '"name"' .claude-plugin/plugin.json .claude-plugin/marketplace.json</code></pre></div>
+            <p class="small">Expected: <code>plugin.json</code> line 2 and <code>marketplace.json</code> line 9 now read <code>bingbiangbong-skills</code>. Afterwards, flip the switch at the top of this page so every command shows the new name. The install id becomes <code>bingbiangbong-skills@BingBiangBong</code>, and skills appear as <code>bingbiangbong-skills:tdd</code>. Skip this step if you prefer to keep the current name: Claude Code accepts it.</p>
+          </li>
+          <li id="s03-4">
+            <h4>03.4 · Validate</h4>
+            <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>claude plugin validate .                 <span class="c"># must exit 0</span>
+claude plugin validate . --strict        <span class="c"># read the warnings it lists</span>
+npm ci                                   <span class="c"># once per clone, installs the check tools</span>
+npm run check-frontmatter                <span class="c"># the same check CI runs on pull requests</span>
+diff &lt;(ls -d skills/engineering/*/ skills/productivity/*/ | sed 's|^|./|; s|/$||' | sort) \
+     &lt;(jq -r '.skills[]' .claude-plugin/plugin.json | sort) \
+  &amp;&amp; echo "plugin.json matches the promoted skills"</code></pre></div>
+            <div class="callout warn"><p><strong>The expected strict result.</strong> After the rename, <code>--strict</code> still exits 1, with one warning: <em>“CLAUDE.md at the plugin root is not loaded as project context.”</em> That comes from Matt’s layout, because <code>CLAUDE.md</code> holds maintainer rules, not plugin context. It is safe to ignore. The <code>ICON_MISSING</code> note under “plugin directory checks” only matters if you submit to the official directory. Anything else in the list needs fixing.</p></div>
+          </li>
+          <li id="s03-5">
+            <h4>03.5 · Try it before merging</h4>
+            <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>claude plugin disable mattpocock-skills@claude-plugins-official   <span class="c"># avoid two copies while testing</span>
+claude --plugin-dir .                                             <span class="c"># this session only, loads your working copy</span></code></pre></div>
+            <p class="small">More testing options are in <a href="#test">section 06</a>.</p>
+          </li>
+          <li id="s03-6">
+            <h4>03.6 · Commit and push the branch</h4>
+            <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git add .claude-plugin/plugin.json .claude-plugin/marketplace.json
+git add bingbiangbong-skill.html          <span class="c"># skip if you chose local-only in 03.2</span>
+git status -sb
+git commit -m "Finish BingBiangBong plugin identity"
+git push                                  <span class="c"># the branch already tracks origin/feature/research-skills</span></code></pre></div>
+          </li>
+          <li id="s03-7">
+            <h4>03.7 · Open a pull request into custom, inside your fork</h4>
+            <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>gh pr create -R bingbiangbong/skills -B custom -H feature/research-skills \
+  --title "Research skills: BingBiangBong plugin identity" \
+  --body "Renames the plugin and marketplace to BingBiangBong and removes the upstream owner URL."</code></pre></div>
+            <p>In the browser, use <a href="https://github.com/bingbiangbong/skills/compare/custom...feature/research-skills">github.com/bingbiangbong/skills/compare/custom...feature/research-skills</a>.</p>
+            <div class="callout warn"><p><strong>Check the base repository.</strong> GitHub’s “Compare &amp; pull request” button on a fork defaults to <code>mattpocock/skills</code> : <code>main</code>. Change it to <code>bingbiangbong/skills</code> : <code>custom</code>. A PR opened against Matt’s repository is public there (see <a href="#recover">section 11</a> for how to close it).</p></div>
+          </li>
+          <li id="s03-8">
+            <h4>03.8 · Review and merge the PR</h4>
+            <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>gh pr view feature/research-skills -R bingbiangbong/skills
+gh pr diff feature/research-skills -R bingbiangbong/skills
+gh pr merge feature/research-skills -R bingbiangbong/skills --merge
+<span class="c"># add --delete-branch if you are finished with the branch</span></code></pre></div>
+            <p class="small"><code>--merge</code> creates a merge commit, which keeps your history readable and lets the feature branch fast-forward afterwards.</p>
+          </li>
+          <li id="s03-9">
+            <h4>03.9 · Alternative: merge locally without a PR</h4>
+            <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git switch custom
+git pull --ff-only origin custom
+git merge --no-ff feature/research-skills
+claude plugin validate .
+git push origin custom</code></pre></div>
+          </li>
+          <li id="s03-10">
+            <h4>03.10 · Update your clone afterwards</h4>
+            <div class="code-block"><div class="code-header"><span>Terminal · bring the merge down</span><button class="copy" type="button">Copy</button></div><pre><code>git switch custom
+git pull --ff-only origin custom
+git log --oneline --graph -6</code></pre></div>
+            <div class="grid-2">
+              <div class="card"><h4>Keep working on the same branch</h4><div class="code-block" style="margin-bottom:0"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git switch feature/research-skills
+git merge --ff-only origin/custom
+git push</code></pre></div></div>
+              <div class="card"><h4>Retire the branch</h4><div class="code-block" style="margin-bottom:0"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git branch -d feature/research-skills
+git push origin --delete feature/research-skills
+git fetch --prune</code></pre></div></div>
+            </div>
+          </li>
+          <li id="s03-11">
+            <h4>03.11 · Tag the first release</h4>
+            <p>Version 0.3.2 has never been tagged, so your first release needs no version bump. Follow <a href="#s08-first">08 · First release</a>, then switch your own machine to the fork with <a href="#s09-1">09.1</a>.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 04 -->
+      <section id="daily" aria-labelledby="daily-heading">
+        <div class="section-heading"><span class="step-number">04 /</span><h2 id="daily-heading">Everyday feature work</h2></div>
+        <h3>Start a new change</h3>
+        <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git switch custom
+git pull --ff-only origin custom
+git switch -c feature/&lt;topic&gt;</code></pre></div>
+        <h3>Save and publish your work</h3>
+        <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git status -sb
+git add &lt;paths&gt;
+git commit -m "&lt;what changed and why&gt;"
+git push -u origin feature/&lt;topic&gt;     <span class="c"># first push of a new branch</span>
+git push                               <span class="c"># every later push</span></code></pre></div>
+        <h3>Open, review, and merge the PR</h3>
+        <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>gh pr create -R bingbiangbong/skills -B custom --fill
+gh pr list -R bingbiangbong/skills
+gh pr diff feature/&lt;topic&gt; -R bingbiangbong/skills
+gh pr merge feature/&lt;topic&gt; -R bingbiangbong/skills --merge --delete-branch
+git switch custom &amp;&amp; git pull --ff-only origin custom</code></pre></div>
+        <h3>Bring new custom changes into a long-running branch</h3>
+        <p>Do this after a sync from Matt or another merged PR, so your branch is tested against the current <code>custom</code>.</p>
+        <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git fetch origin
+git switch feature/research-skills
+git merge origin/custom
+git push</code></pre></div>
+        <p class="small">If only you use the branch, you may rebase instead: <code>git rebase origin/custom</code> followed by <code>git push --force-with-lease</code>. Never do that on <code>custom</code> or <code>main</code>.</p>
+        <h3>Park unfinished work and check where you are</h3>
+        <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git stash push -m "wip: &lt;note&gt;"        <span class="c"># park uncommitted changes</span>
+git stash list
+git stash pop                           <span class="c"># bring them back</span>
+git branch --show-current
+git log --oneline --graph --decorate --all -20</code></pre></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Branch name</th><th>Use it for</th></tr></thead>
+          <tbody>
+            <tr><td><code>feature/&lt;topic&gt;</code></td><td>New skills, new workflows, larger rewrites.</td></tr>
+            <tr><td><code>fix/&lt;skill&gt;</code></td><td>A small correction to one skill.</td></tr>
+            <tr><td><code>sync/upstream-YYYY-MM-DD</code></td><td>Merging Matt’s updates (<a href="#upstream">section 07</a>).</td></tr>
+            <tr><td><code>release/X.Y.Z</code></td><td>A version bump (<a href="#release">section 08</a>).</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <!-- 05 -->
+      <section id="customize" aria-labelledby="customize-heading">
+        <div class="section-heading"><span class="step-number">05 /</span><h2 id="customize-heading">Change skills without making syncs painful</h2></div>
+        <div class="code-block"><div class="code-header"><span>What ships where</span></div><pre><code>skills/
+├── engineering/    <span class="c"># promoted: in plugin.json, README, docs/engineering/</span>
+├── productivity/   <span class="c"># promoted: in plugin.json, README, docs/productivity/</span>
+├── in-progress/    <span class="c"># public drafts: linked locally, NOT shipped in the plugin</span>
+├── misc/           <span class="c"># kept, rarely used, not shipped</span>
+└── deprecated/     <span class="c"># retired</span></code></pre></div>
+        <div class="callout"><p><strong>New folders are free. Edits to Matt’s files cost you on every sync.</strong> A new skill folder never conflicts with upstream. Editing one of Matt’s <code>SKILL.md</code> files conflicts whenever he edits the same lines. Prefer adding your own research skills, and draft them in <code>skills/in-progress/</code> until they are ready to ship.</p></div>
+        <div class="checklist">
+          <h3>Checklist for a promoted skill (from CLAUDE.md)</h3>
+          <ol>
+            <li><code>skills/&lt;bucket&gt;/&lt;name&gt;/SKILL.md</code>, with <code>name</code> and <code>description</code> frontmatter.</li>
+            <li><code>agents/openai.yaml</code> with the display name and a short description. For a <strong>user-invoked</strong> skill, also add <code>disable-model-invocation: true</code> to the SKILL.md frontmatter and <code>policy.allow_implicit_invocation: false</code> to the YAML (see <a href="./.agents/invocation.md">.agents/invocation.md</a>).</li>
+            <li>An entry in the <code>.claude-plugin/plugin.json</code> <code>skills</code> array.</li>
+            <li>An entry in the top-level <code>README.md</code> under User-invoked or Model-invoked, linked to its <code>SKILL.md</code>.</li>
+            <li>An entry in the bucket’s <code>README.md</code>, with a one-line description.</li>
+            <li>A docs page at <code>docs/&lt;bucket&gt;/&lt;name&gt;.md</code>, following <a href="./.agents/writing-docs.md">.agents/writing-docs.md</a>.</li>
+            <li>An update to the <code>ask-matt</code> router so it knows the skill exists.</li>
+            <li>No em-dashes in any prose.</li>
+          </ol>
+        </div>
+        <h3>Scaffold a new skill</h3>
+        <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p skills/in-progress/&lt;name&gt;/agents     <span class="c"># draft first; move to engineering/ when ready</span>
+code skills/in-progress/&lt;name&gt;/SKILL.md
+code skills/in-progress/&lt;name&gt;/agents/openai.yaml</code></pre></div>
+        <div class="grid-2">
+          <div class="code-block" style="margin:0"><div class="code-header"><span>SKILL.md · model-invoked</span><button class="copy" type="button">Copy</button></div><pre><code>---
+name: &lt;name&gt;
+description: What it does. Use when the user wants X or says Y.
+---
+
+Instructions for the agent.</code></pre></div>
+          <div class="code-block" style="margin:0"><div class="code-header"><span>agents/openai.yaml</span><button class="copy" type="button">Copy</button></div><pre><code>interface:
+  display_name: "&lt;Display Name&gt;"
+  short_description: "&lt;One short line&gt;"
+<span class="c"># user-invoked skills also need:</span>
+policy:
+  allow_implicit_invocation: false</code></pre></div>
+        </div>
+        <h3>Promote it into the plugin</h3>
+        <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git mv skills/in-progress/&lt;name&gt; skills/engineering/&lt;name&gt;
+jq '.skills += ["./skills/engineering/&lt;name&gt;"]' .claude-plugin/plugin.json &gt; plugin.json.tmp \
+  &amp;&amp; mv plugin.json.tmp .claude-plugin/plugin.json
+<span class="c"># then edit README.md, skills/engineering/README.md, docs/engineering/&lt;name&gt;.md, ask-matt</span>
+npm run check-frontmatter
+claude plugin validate .
+scripts/list-skills.sh
+scripts/link-skills.sh                         <span class="c"># refresh local symlinks, if you use them</span></code></pre></div>
+        <p class="small">Keep Matt’s directory layout and skill names (including <code>ask-matt</code> and <code>setup-matt-pocock-skills</code>). Renaming them makes every future upstream merge harder. Project-specific facts belong in each consuming project’s <code>AGENTS.md</code> and <code>docs/agents/</code>, not in these skills.</p>
+      </section>
+
+      <!-- 06 -->
+      <section id="test" aria-labelledby="test-heading">
+        <div class="section-heading"><span class="step-number">06 /</span><h2 id="test-heading">Test locally before you merge</h2></div>
+        <p>Test each change in a fresh session, with realistic requests, so earlier conversation context does not hide missing instructions.</p>
+        <h3>Claude Code: load the working copy for one session</h3>
+        <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>claude plugin disable mattpocock-skills@claude-plugins-official   <span class="c"># while you still have Matt's installed</span>
+cd ~/Downloads/skills
+claude --plugin-dir .
+<span class="c"># inside the session: /plugin to confirm it loaded, then try e.g. /<span class="v-plugin">BingBiangBong-skills</span>:grill-me</span>
+claude plugin enable mattpocock-skills@claude-plugins-official    <span class="c"># afterwards, until you switch in 09.1</span></code></pre></div>
+        <p class="small"><code>--plugin-dir</code> reads whatever branch you have checked out, with no install and no version bump. Run it from any project directory by passing the full path: <code>claude --plugin-dir ~/Downloads/skills</code>.</p>
+        <h3>Codex: add the working copy as a local marketplace</h3>
+        <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>codex plugin marketplace add ~/Downloads/skills
+codex plugin add <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong
+<span class="c"># start a new Codex session to test</span>
+codex plugin remove <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong
+codex plugin marketplace remove BingBiangBong   <span class="c"># before adding the GitHub source; both use the name BingBiangBong</span></code></pre></div>
+        <h3>Symlinks: the maintainer loop</h3>
+        <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>scripts/link-skills.sh                         <span class="c"># link skills into ~/.claude/skills and ~/.agents/skills</span>
+<span class="c"># remove those links later (leaves your other entries, such as synced/, alone):</span>
+find ~/.claude/skills ~/.agents/skills -maxdepth 1 -type l \
+  -lname "$HOME/Downloads/skills/skills/*" -print -delete</code></pre></div>
+        <div class="callout warn"><p><strong>Symlinked skills follow your checkout.</strong> <code>link-skills.sh</code> links every skill outside <code>deprecated/</code> and <code>misc/</code> (including <code>in-progress/</code>), without a plugin prefix. Switching branches changes what your agents see. Do not combine the symlinks with a plugin install, or every skill appears twice.</p></div>
+      </section>
+
+      <!-- 07 -->
+      <section id="upstream" aria-labelledby="upstream-heading">
+        <div class="section-heading"><span class="step-number">07 /</span><h2 id="upstream-heading">Merge Matt’s updates through review</h2></div>
+        <p>Do this whenever Matt’s repository has new commits you want. Use a new <code>sync/</code> branch each time.</p>
+        <h3>Check whether there is anything new</h3>
+        <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git switch custom
+git pull --ff-only origin custom
+git fetch upstream
+git log --oneline custom..upstream/main       <span class="c"># Matt's commits you do not have yet</span>
+git diff --stat custom...upstream/main        <span class="c"># files he changed</span>
+git log --oneline upstream/main..custom       <span class="c"># your commits Matt does not have</span></code></pre></div>
+        <ol class="steps">
+          <li id="s07-1">
+            <h4>07.1 · Refresh your mirror main</h4>
+            <div class="code-block"><div class="code-header"><span>Terminal · local</span><button class="copy" type="button">Copy</button></div><pre><code>git switch main
+git merge --ff-only upstream/main
+git push origin main</code></pre></div>
+            <p>Or run the GitHub-side equivalent, then <code>git fetch origin</code>:</p>
+            <div class="code-block"><div class="code-header"><span>Terminal · GitHub side</span><button class="copy" type="button">Copy</button></div><pre><code>gh repo sync bingbiangbong/skills -b main</code></pre></div>
+            <div class="callout danger"><p><strong>Always pass <code>-b main</code>, and never <code>--force</code>.</strong> Without <code>-b</code>, <code>gh repo sync</code> targets the default branch, which is <code>custom</code>. With <code>--force</code>, it hard-resets that branch to Matt’s and erases your work. Likewise, GitHub’s “Sync fork” button is fine on <code>main</code>, but never click “Discard commits” while viewing <code>custom</code>.</p></div>
+            <p class="small">The mirror is optional, since step 07.2 merges <code>upstream/main</code> directly. Keeping it lets you browse Matt’s current state on GitHub.</p>
+          </li>
+          <li id="s07-2">
+            <h4>07.2 · Create the sync branch from custom and merge</h4>
+            <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git switch custom
+git pull --ff-only origin custom
+git switch -c sync/upstream-2026-11-25         <span class="c"># use today's date</span>
+git merge upstream/main</code></pre></div>
+            <p class="small">If Git completes the merge on its own, go to 07.4. Otherwise, resolve the conflicts first.</p>
+          </li>
+          <li id="s07-3">
+            <h4>07.3 · Resolve conflicts</h4>
+            <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git status
+git diff --name-only --diff-filter=U           <span class="c"># files that still have conflicts</span>
+<span class="c"># "ours" = your custom side, "theirs" = Matt's side</span>
+git checkout --ours   .claude-plugin/marketplace.json   <span class="c"># keep yours entirely</span>
+git checkout --theirs package.json CHANGELOG.md         <span class="c"># take Matt's, if you release manually (08)</span>
+code .claude-plugin/plugin.json                         <span class="c"># edit by hand, see the table</span>
+git diff --check                               <span class="c"># warns about leftover conflict markers</span>
+git add &lt;each resolved file&gt;
+git merge --continue                           <span class="c"># or: git commit</span>
+<span class="c"># to give up and start again:</span>
+git merge --abort</code></pre></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>File</th><th>Usual resolution</th></tr></thead>
+              <tbody>
+                <tr><td><code>.claude-plugin/plugin.json</code></td><td>Keep your <code>name</code>, <code>version</code>, <code>description</code>, <code>author</code>, and <code>repository</code>. Take Matt’s added, renamed, or removed <code>skills</code> paths. A conflict on the <code>version</code> line is expected every time Matt releases.</td></tr>
+                <tr><td><code>.claude-plugin/marketplace.json</code></td><td>Keep yours: <code>git checkout --ours</code>.</td></tr>
+                <tr><td><code>README.md</code></td><td>Keep your install section, and take Matt’s skill list changes.</td></tr>
+                <tr><td><code>package.json</code>, <code>CHANGELOG.md</code></td><td>Take Matt’s (<code>--theirs</code>) if you release manually. Neither affects your plugin version.</td></tr>
+                <tr><td>A <code>SKILL.md</code> you customized</td><td>Merge by hand: keep your behavior, and adopt his fixes.</td></tr>
+              </tbody>
+            </table></div>
+          </li>
+          <li id="s07-4">
+            <h4>07.4 · Check what changed in the shipped set</h4>
+            <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git diff --stat custom -- skills/ .claude-plugin/
+git diff custom -- .claude-plugin/plugin.json
+jq -r '.name, .version' .claude-plugin/plugin.json   <span class="c"># must still be your name and version</span>
+diff &lt;(ls -d skills/engineering/*/ skills/productivity/*/ | sed 's|^|./|; s|/$||' | sort) \
+     &lt;(jq -r '.skills[]' .claude-plugin/plugin.json | sort) \
+  &amp;&amp; echo "plugin.json matches the promoted skills"
+claude plugin validate .
+npm run check-frontmatter
+claude --plugin-dir .                                <span class="c"># try the skills Matt changed</span></code></pre></div>
+            <div class="checklist" style="margin-bottom:0"><h3>Before you open the PR</h3><ul>
+              <li>Your custom behavior still works.</li>
+              <li>The supporting files, and references between skills, are still correct.</li>
+              <li>Your plugin name, repository URL, and version survived the merge.</li>
+              <li>New promoted skills from Matt are in <code>plugin.json</code>. The <code>diff</code> above prints nothing extra.</li>
+            </ul></div>
+          </li>
+          <li id="s07-5">
+            <h4>07.5 · Push, open the PR, and merge with a merge commit</h4>
+            <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git push -u origin sync/upstream-2026-11-25
+gh pr create -R bingbiangbong/skills -B custom -H sync/upstream-2026-11-25 \
+  --title "Sync upstream 2026-11-25" \
+  --body "Merges mattpocock/skills main at $(git rev-parse --short upstream/main)."
+gh pr merge sync/upstream-2026-11-25 -R bingbiangbong/skills --merge --delete-branch</code></pre></div>
+            <div class="callout danger"><p><strong>Use a merge commit for sync PRs, never squash or rebase.</strong> Squashing drops the link to Matt’s commits. Git then thinks they were never merged, and the next sync repeats every conflict.</p></div>
+          </li>
+          <li id="s07-6">
+            <h4>07.6 · Afterwards</h4>
+            <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git switch custom
+git pull --ff-only origin custom
+git branch -d sync/upstream-2026-11-25
+<span class="c"># then update open feature branches (section 04) and release (section 08)</span></code></pre></div>
+            <p class="small">Matt’s changes reach your users only once you release a new version.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 08 -->
+      <section id="release" aria-labelledby="release-heading">
+        <div class="section-heading"><span class="step-number">08 /</span><h2 id="release-heading">Release a version</h2></div>
+        <div class="checklist">
+          <h3>Rules that decide whether users receive anything</h3>
+          <ul>
+            <li>The version lives only in <code>.claude-plugin/plugin.json</code>. The marketplace entry has none, so keep it that way.</li>
+            <li>Claude Code and Codex reinstall only when that version changes. Pushing commits without a version bump reaches nobody who installed the plugin.</li>
+            <li>Bump the patch number (0.3.3) for wording fixes, the minor number (0.4.0) for new skills or changed behavior, and the major number for removals and renames.</li>
+            <li>Tags use the <code>claude plugin tag</code> format, <code><span class="v-plugin">BingBiangBong-skills</span>--vX.Y.Z</code>, which never collides with Matt’s <code>v1.3.2</code>-style tags.</li>
+          </ul>
+        </div>
+
+        <h3 id="s08-first">First release (0.3.2, never tagged)</h3>
+        <div class="code-block"><div class="code-header"><span>Terminal · after section 03 is merged</span><button class="copy" type="button">Copy</button></div><pre><code>git switch custom
+git pull --ff-only origin custom
+git status -sb                                  <span class="c"># must be clean, or the tag command refuses</span>
+claude plugin tag . --dry-run
+claude plugin tag . -m "<span class="v-plugin">BingBiangBong-skills</span> %s" --push
+gh release create <span class="v-plugin">BingBiangBong-skills</span>--v0.3.2 -R bingbiangbong/skills \
+  --title "<span class="v-plugin">BingBiangBong-skills</span> 0.3.2" --notes "First customized release of BingBiangBong skills."</code></pre></div>
+        <p class="small"><code>claude plugin tag</code> checks that <code>plugin.json</code> and the marketplace entry agree, creates the tag on the current commit, and pushes it to <code>origin</code>. The GitHub release is optional, but it gives you a readable changelog.</p>
+
+        <h3>Every later release</h3>
+        <div class="code-block"><div class="code-header"><span>Terminal · example 0.3.2 to 0.3.3</span><button class="copy" type="button">Copy</button></div><pre><code>git switch custom
+git pull --ff-only origin custom
+git switch -c release/0.3.3
+sed -i 's/"version": "0.3.2"/"version": "0.3.3"/' .claude-plugin/plugin.json
+jq -r .version .claude-plugin/plugin.json      <span class="c"># prints 0.3.3</span>
+claude plugin validate .
+git commit -am "Release 0.3.3"
+git push -u origin release/0.3.3
+gh pr create -R bingbiangbong/skills -B custom -H release/0.3.3 --title "Release 0.3.3" --body "Version bump."
+gh pr merge release/0.3.3 -R bingbiangbong/skills --merge --delete-branch
+
+git switch custom
+git pull --ff-only origin custom
+claude plugin tag . --dry-run
+claude plugin tag . -m "<span class="v-plugin">BingBiangBong-skills</span> %s" --push
+gh release create <span class="v-plugin">BingBiangBong-skills</span>--v0.3.3 -R bingbiangbong/skills \
+  --title "<span class="v-plugin">BingBiangBong-skills</span> 0.3.3" --generate-notes</code></pre></div>
+        <p class="small"><strong>Shortcut:</strong> bump the version inside the feature or sync PR itself. Then you only need the tag commands after merging.</p>
+
+        <h3>Plain Git instead of claude plugin tag</h3>
+        <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git tag -a <span class="v-plugin">BingBiangBong-skills</span>--v0.3.3 -m "<span class="v-plugin">BingBiangBong-skills</span> 0.3.3"
+git push origin <span class="v-plugin">BingBiangBong-skills</span>--v0.3.3     <span class="c"># one tag at a time, never git push --tags</span>
+git tag -l '*--v*'                               <span class="c"># your release tags</span>
+git ls-remote --tags origin                      <span class="c"># what GitHub has</span></code></pre></div>
+
+        <h3>How each install route receives the release</h3>
+        <div class="table-wrap"><table class="stack">
+          <thead><tr><th>Route</th><th>Automatic?</th><th>Manual update</th></tr></thead>
+          <tbody>
+            <tr><td>Claude Code plugin</td><td>Off by default for your marketplace. Turn it on in <code>/plugin</code> → Marketplaces → BingBiangBong.</td><td class="wrap"><code>claude plugin marketplace update BingBiangBong</code>, then <code>claude plugin update <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong</code>, then <code>/reload-plugins</code></td></tr>
+            <tr><td>Codex plugin</td><td>Refreshes Git marketplaces at startup.</td><td class="wrap"><code>codex plugin marketplace upgrade BingBiangBong</code>, then start a new session</td></tr>
+            <tr><td>skills CLI copies</td><td>No.</td><td class="wrap"><code>npx skills@latest update</code>, and re-run <code>add</code> to pick up new skills</td></tr>
+            <tr><td>Symlinks</td><td>Follow your checkout.</td><td class="wrap"><code>git pull</code> on the checked-out branch</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <!-- 09 -->
+      <section id="install" aria-labelledby="install-heading">
+        <div class="section-heading"><span class="step-number">09 /</span><h2 id="install-heading">Install and update</h2></div>
+        <div class="callout warn"><p><strong>Install only after section 03 is merged into custom.</strong> Every install command reads <code>custom</code>. Until then, it still contains Matt’s <code>mattpocock-skills@mattpocock</code> identity.</p></div>
+        <div class="callout"><p><strong>Pick one route per agent.</strong> A plugin and loose skill files (skills CLI or symlinks) together give you every skill twice.</p></div>
+
+        <h3 id="s09-1">09.1 · Switch this machine from Matt’s plugin to yours</h3>
+        <div class="code-block"><div class="code-header"><span>Terminal · Claude Code</span><button class="copy" type="button">Copy</button></div><pre><code>claude plugin uninstall mattpocock-skills@claude-plugins-official
+claude plugin marketplace add bingbiangbong/skills
+claude plugin install <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong
+claude plugin list
+<span class="c"># in an open session: /reload-plugins (or restart Claude Code)</span></code></pre></div>
+
+        <h3>09.2 · Claude Code reference</h3>
+        <div class="code-block"><div class="code-header"><span>Terminal · Claude Code</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># install for your user (default scope)</span>
+claude plugin marketplace add bingbiangbong/skills
+claude plugin install <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong
+
+<span class="c"># or in one command</span>
+claude plugin install <span class="v-plugin">BingBiangBong-skills</span> --marketplace bingbiangbong/skills
+
+<span class="c"># share with collaborators through a project's .claude/settings.json</span>
+claude plugin marketplace add bingbiangbong/skills --scope project
+claude plugin install <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong -s project
+
+<span class="c"># inspect</span>
+claude plugin list
+claude plugin details <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong
+claude plugin marketplace list
+
+<span class="c"># update to your latest release</span>
+claude plugin marketplace update BingBiangBong
+claude plugin update <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong
+<span class="c"># then /reload-plugins in a running session</span>
+
+<span class="c"># pin a marketplace to one release tag (it will not move until you re-add it)</span>
+claude plugin marketplace add bingbiangbong/skills#<span class="v-plugin">BingBiangBong-skills</span>--v0.3.2
+
+<span class="c"># pause, resume, remove</span>
+claude plugin disable <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong
+claude plugin enable  <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong
+claude plugin uninstall <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong
+claude plugin marketplace remove BingBiangBong</code></pre></div>
+        <p class="small">To turn on automatic updates, run <code>/plugin</code> in a session, open the <strong>Marketplaces</strong> tab, select BingBiangBong, and enable auto-update. To move a pinned marketplace to a new tag, remove it, add it again with the new tag, and reinstall.</p>
+
+        <h3>09.3 · Codex reference</h3>
+        <div class="code-block"><div class="code-header"><span>Terminal · Codex CLI</span><button class="copy" type="button">Copy</button></div><pre><code>codex plugin marketplace add bingbiangbong/skills
+codex plugin add <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong
+<span class="c"># start a new Codex session</span>
+
+codex plugin marketplace list
+codex plugin list | grep -i bingbiangbong
+
+<span class="c"># update</span>
+codex plugin marketplace upgrade BingBiangBong
+
+<span class="c"># pin to a release tag</span>
+codex plugin marketplace add bingbiangbong/skills --ref <span class="v-plugin">BingBiangBong-skills</span>--v0.3.2
+
+<span class="c"># remove</span>
+codex plugin remove <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong
+codex plugin marketplace remove BingBiangBong</code></pre></div>
+
+        <h3>09.4 · skills CLI: editable copies for any agent</h3>
+        <div class="code-block"><div class="code-header"><span>Terminal · skills CLI</span><button class="copy" type="button">Copy</button></div><pre><code>npx skills@latest add bingbiangbong/skills --list                    <span class="c"># see what is available</span>
+npx skills@latest add bingbiangbong/skills -a claude-code            <span class="c"># into the current project</span>
+npx skills@latest add bingbiangbong/skills -a codex -g               <span class="c"># for your user, all projects</span>
+npx skills@latest add bingbiangbong/skills --skill research -a claude-code
+
+<span class="c"># reproducible install pinned to a release commit</span>
+git rev-parse '<span class="v-plugin">BingBiangBong-skills</span>--v0.3.2^{commit}'             <span class="c"># prints the full SHA</span>
+npx skills@latest add bingbiangbong/skills@&lt;full-sha&gt; -a codex
+
+npx skills@latest list
+npx skills@latest check
+npx skills@latest update
+npx skills@latest remove bingbiangbong/skills</code></pre></div>
+        <p class="small">The skills CLI downloads from GitHub. You do not publish anything to npm. It also accepts a release tag after <code>@</code>, but a full commit SHA is never ambiguous with a skill name. When it asks which skills to take, include <code>setup-matt-pocock-skills</code>.</p>
+      </section>
+
+      <!-- 10 -->
+      <section id="github" aria-labelledby="github-heading">
+        <div class="section-heading"><span class="step-number">10 /</span><h2 id="github-heading">GitHub housekeeping</h2></div>
+        <h3 id="s10-1">10.1 · Inherited GitHub Actions</h3>
+        <p>The fork contains four workflows, and none has run so far. GitHub keeps workflows paused on a fork until you enable them on the Actions tab. If you leave them paused, you can skip this step. If you enable them to get PR checks, keep <code>Check</code> and disable the rest:</p>
+        <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>gh workflow list -R bingbiangbong/skills --all
+gh workflow disable "Release"          -R bingbiangbong/skills   <span class="c"># runs on pushes to main; would version Matt's changesets</span>
+gh workflow disable "Close needs-info" -R bingbiangbong/skills   <span class="c"># daily issue cleanup, not needed</span>
+gh workflow disable "Triage label"     -R bingbiangbong/skills   <span class="c"># issues are disabled on the fork</span>
+gh run list -R bingbiangbong/skills</code></pre></div>
+        <p class="small"><code>Check</code> runs <code>npm run check-frontmatter</code> on every pull request, which suits your PRs into <code>custom</code>.</p>
+
+        <h3 id="s10-2">10.2 · Manual releases or changesets?</h3>
+        <div class="grid-2">
+          <div class="card"><h4>A · Manual, as in section 08 <span class="badge once">recommended</span></h4><p>Bump <code>plugin.json</code>, then tag. Leave <code>package.json</code>, <code>CHANGELOG.md</code>, and <code>.changeset/</code> exactly as Matt has them, so they merge cleanly. Do not run <code>npm run version</code> or <code>npm run check-plugin-version</code>: the latter fails because <code>package.json</code> says 1.3.2.</p></div>
+          <div class="card"><h4>B · Changesets</h4><p>Retarget <code>release.yml</code> and <code>check.yml</code> from <code>main</code> to <code>custom</code>. Set <code>baseBranch</code> to <code>custom</code> and the changelog repo to <code>bingbiangbong/skills</code> in <code>.changeset/config.json</code>. Set the <code>package.json</code> name, version (0.3.2), and repository. The catch: every sync brings Matt’s pending <code>.changeset/*.md</code> files, and they would be released under your version.</p></div>
+        </div>
+
+        <h3 id="s10-3">10.3 · Tell readers how to install your fork</h3>
+        <p>The <code>README.md</code> Installation section (around lines 25 to 95) and <code>.agents/install-block.md</code> still install Matt’s plugin. CLAUDE.md treats <code>install-block.md</code> as the canonical wording, so change it first, then copy it into the README. Expect a small conflict there whenever Matt edits his install text. A minimal replacement:</p>
+        <div class="code-block"><div class="code-header"><span>Markdown · README.md</span><button class="copy" type="button">Copy</button></div><pre><code>## Installation
+
+A customized fork of [mattpocock/skills](https://github.com/mattpocock/skills).
+Pick one route per agent: installing both gives you every skill twice.
+
+**Claude Code**
+
+```bash
+claude plugin marketplace add bingbiangbong/skills
+claude plugin install <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong
+```
+
+**Codex**
+
+```bash
+codex plugin marketplace add bingbiangbong/skills
+codex plugin add <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong
+```
+
+**Other agents (editable copies, manual updates)**
+
+```bash
+npx skills@latest add bingbiangbong/skills -a &lt;agent&gt;
+```</code></pre></div>
+
+        <h3>10.4 · Repository settings</h3>
+        <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>gh repo view bingbiangbong/skills --json defaultBranchRef,isFork,parent,hasIssuesEnabled
+gh repo edit bingbiangbong/skills --enable-merge-commit       <span class="c"># sync PRs need merge commits</span>
+gh repo edit bingbiangbong/skills --enable-issues             <span class="c"># only if you want GitHub issues for /triage</span>
+gh repo edit bingbiangbong/skills --default-branch custom     <span class="c"># already set; listed for completeness</span></code></pre></div>
+        <p class="small">To protect <code>custom</code>, go to Settings → Rules → Rulesets, target <code>custom</code>, require a pull request, and block force pushes. Once PRs are required, the local merge in <a href="#s03-9">03.9</a> no longer works.</p>
+
+        <h3>10.5 · Official directories (optional)</h3>
+        <p>Your GitHub marketplace is enough for every command in this guide. A listing in Anthropic’s plugin directory, or OpenAI’s, is a separate submission with its own review. Forking Matt’s repository does not inherit his <code>claude-plugins-official</code> listing. Before submitting, run <code>claude plugin validate . --profile directory</code> and add a square PNG icon at <code>.claude-plugin/icon.png</code>.</p>
+      </section>
+
+      <!-- 11 -->
+      <section id="recover" aria-labelledby="recover-heading">
+        <div class="section-heading"><span class="step-number">11 /</span><h2 id="recover-heading">Undo and troubleshoot</h2></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Situation</th><th>Commands</th></tr></thead>
+          <tbody>
+            <tr><td><code>git fetch upstream</code> says the repository was not found</td><td class="wrap"><code>git remote set-url upstream https://github.com/mattpocock/skills.git</code></td></tr>
+            <tr><td>A merge has gone badly and is not committed yet</td><td class="wrap"><code>git merge --abort</code></td></tr>
+            <tr><td>You committed a bad merge locally, but have not pushed it</td><td class="wrap"><code>git reset --keep HEAD~1</code> (returns to the branch before the merge)</td></tr>
+            <tr><td>A bad merge is already pushed to <code>custom</code></td><td class="wrap"><code>git revert -m 1 &lt;merge-sha&gt;</code>, then <code>git push origin custom</code>. Never force-push <code>custom</code>.</td></tr>
+            <tr><td>You committed on <code>custom</code> or <code>main</code> by mistake, and have not pushed</td><td class="wrap"><code>git switch -c feature/rescue</code>, then <code>git switch custom</code>, then <code>git reset --keep origin/custom</code> (use <code>origin/main</code> for main)</td></tr>
+            <tr><td><code>git pull --ff-only</code> on <code>custom</code> says it cannot fast-forward</td><td class="wrap">You have local commits on custom. Run <code>git log --oneline origin/custom..custom</code>, then move them as in the previous row.</td></tr>
+            <tr><td>A PR went to <code>mattpocock/skills</code> by mistake</td><td class="wrap"><code>gh pr close &lt;number&gt; -R mattpocock/skills</code>, then recreate it with <code>-R bingbiangbong/skills -B custom</code></td></tr>
+            <tr><td>Matt’s <code>v1.x</code> tags ended up locally or on your fork</td><td class="wrap"><code>git tag -l 'v[0-9]*' 'mattpocock-skills@*' | xargs -r git tag -d</code> locally, and <code>git push origin --delete &lt;tag&gt;</code> for each pushed one</td></tr>
+            <tr><td>A sync PR shows conflicts on GitHub, because <code>custom</code> moved on</td><td class="wrap"><code>git switch sync/…</code>, then <code>git merge origin/custom</code>, resolve, and <code>git push</code></td></tr>
+            <tr><td>Installed users do not see your change</td><td class="wrap">The version was not bumped (section 08). Then run <code>claude plugin marketplace update BingBiangBong</code>, <code>claude plugin update <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong</code>, and <code>/reload-plugins</code>.</td></tr>
+            <tr><td>Every skill appears twice</td><td class="wrap"><code>claude plugin list</code>, <code>npx skills@latest list -g</code>, and <code>ls -la ~/.claude/skills ~/.agents/skills</code>. Keep one route and remove the rest.</td></tr>
+            <tr><td><code>Plugin "…" not found in marketplace "…"</code></td><td class="wrap">The names in <code>plugin.json</code> and the marketplace plugin entry differ: <code>grep -n '"name"' .claude-plugin/*.json</code></td></tr>
+            <tr><td><code>claude plugin tag</code> refuses</td><td class="wrap">The working tree is dirty (<code>git status</code>), or that version is already tagged (bump the version).</td></tr>
+            <tr><td>GitHub says <code>custom</code> is “ahead of and behind mattpocock:main”</td><td class="wrap">That is normal for a fork. Sync through section 07. Never click “Discard commits”.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <!-- 12 -->
+      <section id="cheatsheet" aria-labelledby="cheatsheet-heading">
+        <div class="section-heading"><span class="step-number">12 /</span><h2 id="cheatsheet-heading">Command cheat sheet</h2></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Task</th><th>Command</th></tr></thead>
+          <tbody>
+            <tr><td colspan="2"><strong>Where am I</strong></td></tr>
+            <tr><td>Branch and status</td><td><code>git status -sb</code></td></tr>
+            <tr><td>All branches, with tracking</td><td><code>git branch -vv</code></td></tr>
+            <tr><td>History graph</td><td><code>git log --oneline --graph --decorate --all -20</code></td></tr>
+            <tr><td>What custom lacks from my branch</td><td><code>git log --oneline origin/custom..HEAD</code></td></tr>
+            <tr><td colspan="2"><strong>Feature work</strong></td></tr>
+            <tr><td>Start a branch</td><td><code>git switch custom &amp;&amp; git pull --ff-only origin custom &amp;&amp; git switch -c feature/&lt;topic&gt;</code></td></tr>
+            <tr><td>First push</td><td><code>git push -u origin feature/&lt;topic&gt;</code></td></tr>
+            <tr><td>Open PR into custom</td><td><code>gh pr create -R bingbiangbong/skills -B custom --fill</code></td></tr>
+            <tr><td>Merge PR</td><td><code>gh pr merge &lt;branch&gt; -R bingbiangbong/skills --merge</code></td></tr>
+            <tr><td>Update branch from custom</td><td><code>git fetch origin &amp;&amp; git merge origin/custom</code></td></tr>
+            <tr><td colspan="2"><strong>Checks</strong></td></tr>
+            <tr><td>Manifest validation</td><td><code>claude plugin validate .</code></td></tr>
+            <tr><td>Frontmatter</td><td><code>npm run check-frontmatter</code></td></tr>
+            <tr><td>List all skills</td><td><code>scripts/list-skills.sh</code></td></tr>
+            <tr><td>Try the working copy</td><td><code>claude --plugin-dir .</code></td></tr>
+            <tr><td colspan="2"><strong>Sync with Matt</strong></td></tr>
+            <tr><td>What is new</td><td><code>git fetch upstream &amp;&amp; git log --oneline custom..upstream/main</code></td></tr>
+            <tr><td>Refresh mirror</td><td><code>gh repo sync bingbiangbong/skills -b main</code></td></tr>
+            <tr><td>Sync branch</td><td><code>git switch -c sync/upstream-&lt;date&gt; custom &amp;&amp; git merge upstream/main</code></td></tr>
+            <tr><td>Abort a merge</td><td><code>git merge --abort</code></td></tr>
+            <tr><td>Merge sync PR</td><td><code>gh pr merge &lt;branch&gt; -R bingbiangbong/skills --merge --delete-branch</code></td></tr>
+            <tr><td colspan="2"><strong>Release</strong></td></tr>
+            <tr><td>Current version</td><td><code>jq -r .version .claude-plugin/plugin.json</code></td></tr>
+            <tr><td>Preview tag</td><td><code>claude plugin tag . --dry-run</code></td></tr>
+            <tr><td>Tag and push</td><td><code>claude plugin tag . --push</code></td></tr>
+            <tr><td>GitHub release</td><td><code>gh release create &lt;tag&gt; -R bingbiangbong/skills --generate-notes</code></td></tr>
+            <tr><td colspan="2"><strong>Install</strong></td></tr>
+            <tr><td>Claude Code</td><td><code>claude plugin marketplace add bingbiangbong/skills &amp;&amp; claude plugin install <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong</code></td></tr>
+            <tr><td>Claude Code update</td><td><code>claude plugin marketplace update BingBiangBong &amp;&amp; claude plugin update <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong</code></td></tr>
+            <tr><td>Codex</td><td><code>codex plugin marketplace add bingbiangbong/skills &amp;&amp; codex plugin add <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong</code></td></tr>
+            <tr><td>Codex update</td><td><code>codex plugin marketplace upgrade BingBiangBong</code></td></tr>
+            <tr><td>skills CLI</td><td><code>npx skills@latest add bingbiangbong/skills -a &lt;agent&gt;</code></td></tr>
+            <tr><td>Local symlinks</td><td><code>scripts/link-skills.sh</code></td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section id="references" aria-labelledby="references-heading">
+        <div class="section-heading"><span class="step-number">↗ /</span><h2 id="references-heading">References</h2></div>
+        <p class="small">CLI behavior was checked against local <code>--help</code> output for Claude Code 2.1.332, codex-cli 0.172.0, and gh 2.45 on 25 November 2026. Run <code>claude plugin --help</code> or <code>codex plugin --help</code> if a newer version behaves differently.</p>
+        <div class="references">
+          <a class="reference" href="https://github.com/bingbiangbong/skills">bingbiangbong/skills<span>Your fork, with custom as the default branch ↗</span></a>
+          <a class="reference" href="https://github.com/mattpocock/skills">mattpocock/skills<span>Upstream repository ↗</span></a>
+          <a class="reference" href="https://code.claude.com/docs/en/discover-plugins">Discover and install plugins<span>Claude Code install, update, and auto-update ↗</span></a>
+          <a class="reference" href="https://code.claude.com/docs/en/plugin-marketplaces">Plugin marketplaces<span>Marketplace format, ref pinning, and versioning ↗</span></a>
+          <a class="reference" href="https://github.com/vercel-labs/skills/blob/main/docs/commands.md">Skills CLI reference<span>Sources, agents, scopes, and commit pins ↗</span></a>
+          <a class="reference" href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork">Syncing a fork<span>GitHub documentation ↗</span></a>
+          <a class="reference" href="https://git-scm.com/book/en/v2/Git-Tools-Rerere">Git rerere<span>Reuse recorded conflict resolutions ↗</span></a>
+          <a class="reference" href="./CLAUDE.md">CLAUDE.md<span>Repository rules for buckets, docs, and manifests (local file)</span></a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <footer><span>bingbiangbong-skill · From Matt’s main to your custom branch to your users.</span><a href="#top">Back to top ↑</a></footer>
+  <div id="copy-status" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></div>
+  <script>
+    document.documentElement.classList.add('js');
+    document.getElementById('print-guide').addEventListener('click', () => window.print());
+
+    // Plugin-name switch: rewrites every .v-plugin span, remembered per browser.
+    const STORE_KEY = 'bbb-guide-plugin-name';
+    const switchButtons = document.querySelectorAll('[data-plugin-name]');
+    function applyName(name) {
+      for (const el of document.querySelectorAll('.v-plugin')) el.textContent = name;
+      for (const b of switchButtons) b.setAttribute('aria-pressed', String(b.dataset.pluginName === name));
+    }
+    for (const b of switchButtons) {
+      b.addEventListener('click', () => {
+        applyName(b.dataset.pluginName);
+        try { localStorage.setItem(STORE_KEY, b.dataset.pluginName); } catch {}
+      });
+    }
+    try {
+      const saved = localStorage.getItem(STORE_KEY);
+      if (saved && [...switchButtons].some(b => b.dataset.pluginName === saved)) applyName(saved);
+    } catch {}
+
+    for (const button of document.querySelectorAll('.copy')) {
+      button.addEventListener('click', async () => {
+        const code = button.closest('.code-block').querySelector('code');
+        try {
+          if (!navigator.clipboard || !window.isSecureContext) throw new Error('Clipboard unavailable');
+          await navigator.clipboard.writeText(code.textContent);
+        } catch {
+          const selection = window.getSelection();
+          const range = document.createRange();
+          range.selectNodeContents(code);
+          selection.removeAllRanges();
+          selection.addRange(range);
+          button.textContent = 'Selected';
+          document.getElementById('copy-status').textContent = 'Code selected. Use your browser’s copy command.';
+          setTimeout(() => { button.textContent = 'Copy'; }, 2200);
+          return;
+        }
+        button.textContent = 'Copied';
+        document.getElementById('copy-status').textContent = 'Code copied to clipboard.';
+        setTimeout(() => { button.textContent = 'Copy'; }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>

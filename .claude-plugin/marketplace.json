@@ -1,13 +1,12 @@
 {
   "name": "BingBiangBong",
   "owner": {
-    "name": "BingBiangBong",
-    "url": "https://www.aihero.dev"
+    "name": "BingBiangBong"
   },
   "description": "BingBiangBong's skills for research and engineering, based on the skills of Matt Pocock and others.",
   "plugins": [
     {
-      "name": "BingBiangBong-skills",
+      "name": "bingbiangbong-skills",
       "source": "./",
       "version": "0.3.2",
       "description": "BingBiangBong's agent skills for research and engineering, based on the skills of Matt Pocock and others.",
