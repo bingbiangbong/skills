@@ -35,12 +35,6 @@
     .overview-label { display:block; color:var(--muted); font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:5px; }
     .overview-value { display:block; font-size:14px; font-weight:650; overflow-wrap:anywhere; }
     .overview-value small { display:block; font-weight:400; color:var(--muted); font-size:12px; }
-    .name-switch { display:none; margin-top:18px; align-items:center; gap:12px; flex-wrap:wrap; font-size:13px; color:var(--muted); }
-    .js .name-switch { display:flex; }
-    .seg { display:inline-flex; border:1px solid var(--line); border-radius:99px; overflow:hidden; background:var(--card); }
-    .seg button { border:0; background:transparent; padding:6px 14px; cursor:pointer; color:var(--ink); font-size:13px; }
-    .seg button[aria-pressed="true"] { background:var(--green); color:#fff; }
-    .seg button + button { border-left:1px solid var(--line); }
     .snapshot { margin:12px 0 0; }
     .layout { max-width:1264px; margin:auto; padding:0 48px 90px; display:grid; grid-template-columns:215px minmax(0,1fr); gap:55px; align-items:start; }
     aside { position:sticky; top:24px; padding-top:10px; max-height:calc(100vh - 40px); overflow:auto; }
@@ -138,7 +132,7 @@
     @media print {
       body { background:white; font-size:10.5pt; color:#111; } .topbar,.hero,.layout { max-width:none; padding:0; }
       .topbar { padding-bottom:12px; } .hero { padding:22px 0; } h1 { font-size:34pt; }
-      .layout { display:block; } aside,.print-button,.copy,.skip,.name-switch { display:none!important; }
+      .layout { display:block; } aside,.print-button,.copy,.skip { display:none!important; }
       .hero-intro { font-size:12pt; } h2 { font-size:21pt; }
       section { padding:18px 0; } h2,h3,h4,.section-heading { break-after:avoid; }
       .code-block,.callout,.table-wrap,.reference,.diagram,.card,ol.steps > li { break-inside:avoid; }
@@ -165,19 +159,12 @@
       <div class="overview-item"><span class="overview-label">Repository</span><span class="overview-value">bingbiangbong/skills<small>public fork of mattpocock/skills</small></span></div>
       <div class="overview-item"><span class="overview-label">Default and stable branch</span><span class="overview-value">custom<small>what every installer reads</small></span></div>
       <div class="overview-item"><span class="overview-label">Working branch</span><span class="overview-value">feature/research-skills<small>merges into custom</small></span></div>
-      <div class="overview-item"><span class="overview-label">Plugin</span><span class="overview-value"><span class="v-plugin">BingBiangBong-skills</span> · 0.3.2<small>.claude-plugin/plugin.json</small></span></div>
+      <div class="overview-item"><span class="overview-label">Plugin</span><span class="overview-value">bingbiangbong-skills · 0.3.2<small>.claude-plugin/plugin.json</small></span></div>
       <div class="overview-item"><span class="overview-label">Marketplace</span><span class="overview-value">BingBiangBong<small>.claude-plugin/marketplace.json</small></span></div>
-      <div class="overview-item"><span class="overview-label">Install id</span><span class="overview-value"><span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong<small>skills appear as <span class="v-plugin">BingBiangBong-skills</span>:tdd</small></span></div>
+      <div class="overview-item"><span class="overview-label">Install id</span><span class="overview-value">bingbiangbong-skills@BingBiangBong<small>skills appear as bingbiangbong-skills:tdd</small></span></div>
     </div>
 
-    <div class="name-switch" role="group" aria-label="Plugin name used in commands">
-      <span>Plugin name used in every command:</span>
-      <span class="seg">
-        <button type="button" data-plugin-name="BingBiangBong-skills" aria-pressed="true">BingBiangBong-skills (current)</button>
-        <button type="button" data-plugin-name="bingbiangbong-skills" aria-pressed="false">bingbiangbong-skills (after step 03.3)</button>
-      </span>
-    </div>
-    <p class="small snapshot">Facts checked on 25 November 2026 against your local clone, the GitHub fork, Claude Code 2.1.332, codex-cli 0.172.0, and gh 2.45. Commands are written for this machine’s clone at <code>~/Downloads/skills</code>; run them from the repository root.</p>
+    <p class="small snapshot">Repository status checked on 14 December 2026 against your local clone and the GitHub fork. Commands were checked on 25 November 2026 with Claude Code 2.1.332, codex-cli 0.172.0, and gh 2.45; the version bump and tag dry run in section 08 were tested on 14 December with Claude Code 2.1.346. Commands are written for this machine’s clone at <code>~/Downloads/skills</code>; run them from the repository root.</p>
   </div>
 
   <div class="layout">
@@ -207,20 +194,20 @@
       <!-- 00 -->
       <section id="fix-first" aria-labelledby="fix-first-heading">
         <div class="section-heading"><span class="step-number">00 /</span><h2 id="fix-first-heading">Fix these first</h2></div>
-        <p>I checked the repository, the GitHub fork, and this machine’s installed plugins. These are the findings that affect the rest of the guide, most urgent first.</p>
+        <p>I rechecked the repository, the GitHub fork, and this machine’s installed plugins on 14 December 2026. The five urgent findings from 25 November are fixed. These are still open, most important first.</p>
         <div class="table-wrap"><table class="stack issues">
           <thead><tr><th>Finding</th><th>Why it matters</th><th>Fix</th></tr></thead>
           <tbody>
-            <tr><td class="wrap"><span class="badge high">High</span><br>The <code>upstream</code> remote URL is <code>https://github.com/mattpocock/skills.gi</code> (the final <code>t</code> is missing).</td><td>Every <code>git fetch upstream</code> fails, so you cannot merge any of Matt’s updates.</td><td><a href="#s02-1">Step 02.1</a></td></tr>
-            <tr><td class="wrap"><span class="badge high">High</span><br>Matt’s plugin <code>mattpocock-skills@claude-plugins-official</code> (1.3.1) is installed for your user.</td><td>Installing your fork as well gives you every skill twice: <code>mattpocock-skills:tdd</code> and <code><span class="v-plugin">BingBiangBong-skills</span>:tdd</code>.</td><td><a href="#s09-1">Step 09.1</a></td></tr>
-            <tr><td class="wrap"><span class="badge med">Medium</span><br><code>custom</code> still contains Matt’s identity (<code>mattpocock-skills@mattpocock</code>). Your rename exists only on <code>feature/research-skills</code>.</td><td>Installing from <code>bingbiangbong/skills</code> today gives you Matt’s plugin name, not yours. Merge first, then install.</td><td><a href="#ship">Section 03</a></td></tr>
-            <tr><td class="wrap"><span class="badge med">Medium</span><br>Two changes are staged but not committed on <code>feature/research-skills</code>: <code>marketplace.json</code> (owner URL removed) and this guide file.</td><td>They exist only on this machine.</td><td><a href="#s03-2">Steps 03.2 to 03.6</a></td></tr>
-            <tr><td class="wrap"><span class="badge med">Medium</span><br>The plugin name <code>BingBiangBong-skills</code> is not kebab-case.</td><td><code>claude plugin validate . --strict</code> warns about it and exits 1. Claude Code accepts the name, but Claude.ai marketplace sync requires lowercase letters, digits, and hyphens. Renaming is cheapest now, before anyone installs it.</td><td><a href="#s03-3">Step 03.3</a></td></tr>
-            <tr><td class="wrap"><span class="badge low">Later</span><br>The inherited <code>Release</code> and <code>Check</code> workflows trigger on pushes to <code>main</code>. Actions are allowed on the fork, but no workflow has run yet.</td><td>If they start running, <code>Release</code> would version Matt’s changesets on your mirror branch and open PRs there.</td><td><a href="#s10-1">Step 10.1</a></td></tr>
-            <tr><td class="wrap"><span class="badge low">Later</span><br><code>README.md</code> and <code>.agents/install-block.md</code> still give Matt’s install commands. <code>package.json</code> and <code>.changeset/config.json</code> still name <code>mattpocock</code>. <code>package.json</code> says 1.3.2 and <code>plugin.json</code> says 0.3.2.</td><td>Readers of your README install Matt’s plugin. The version gap only matters if you adopt changesets.</td><td><a href="#s10-2">Steps 10.2 and 10.3</a></td></tr>
+            <tr><td class="wrap"><span class="badge med">Medium</span><br><code>README.md</code> and <code>.agents/install-block.md</code> still give Matt’s install commands.</td><td>Anyone who follows your README installs Matt’s <code>mattpocock-skills</code>, not your fork.</td><td><a href="#s10-3">Step 10.3</a></td></tr>
+            <tr><td class="wrap"><span class="badge med">Medium</span><br>Your plugin is not installed in Claude Code on this machine. Matt’s is uninstalled, and nothing has replaced it.</td><td>New Claude Code sessions here load neither plugin.</td><td><a href="#s09-1">Step 09.1</a></td></tr>
+            <tr><td class="wrap"><span class="badge med">Medium</span><br><code>custom</code> is missing two commits from Matt’s <code>main</code>. Your mirror <code>main</code> is behind too, and your local copy of it is older still.</td><td>Small, regular syncs are easier to resolve than large ones.</td><td><a href="#upstream">Section 07</a></td></tr>
+            <tr><td class="wrap"><span class="badge low">Later</span><br>Version 0.3.2 has no release tag.</td><td>Nobody can pin an install to a release until a tag exists.</td><td><a href="#s08-first">08 · First release</a></td></tr>
+            <tr><td class="wrap"><span class="badge low">Later</span><br>Ten of Matt’s tags (such as <code>v1.3.2</code>) are in this clone. They are not on your fork.</td><td><code>git push --tags</code> would copy all of them to GitHub.</td><td><a href="#recover">Section 11</a></td></tr>
+            <tr><td class="wrap"><span class="badge low">Later</span><br>The four inherited workflows are active, but none has ever run, not even for PR #1.</td><td>If they start running, <code>Release</code> would version Matt’s changesets on your mirror branch and open PRs there.</td><td><a href="#s10-1">Step 10.1</a></td></tr>
           </tbody>
         </table></div>
-        <div class="callout"><p><strong>Already in good shape.</strong> <code>custom</code> is the GitHub default branch, and <code>origin/HEAD</code> points to it. The <code>plugin.json</code> <code>skills</code> array matches all 27 promoted skill folders. The plugin name agrees between <code>plugin.json</code> and <code>marketplace.json</code>. <code>main</code>, <code>custom</code>, and Matt’s <code>main</code> are all at <code>6f7f783</code>, so there is nothing to sync yet. There are no tags yet, so your first release will be the first tag.</p></div>
+        <div class="callout"><p><strong>Fixed since 25 November.</strong> The <code>upstream</code> URL is correct, and fetching works. Matt’s plugin is uninstalled. The plugin has its kebab-case name, and <code>claude plugin validate . --strict</code> exits 0. Your changes and this guide are committed and merged into <code>custom</code> through <a href="https://github.com/bingbiangbong/skills/pull/1">PR #1</a>.</p></div>
+        <div class="callout"><p><strong>Already in good shape.</strong> <code>custom</code> is the GitHub default branch, and <code>origin/HEAD</code> points to it. The <code>plugin.json</code> <code>skills</code> array matches all 27 promoted skill folders. The plugin name and version agree between <code>plugin.json</code> and <code>marketplace.json</code>. <code>package.json</code> and <code>.changeset/config.json</code> still carry Matt’s name and version 1.3.2, which is intended if you release manually (<a href="#s10-2">10.2</a>).</p></div>
       </section>
 
       <!-- 01 -->
@@ -306,7 +293,7 @@
             <tr><td><code>feature/research-skills</code><br><code>feature/&lt;topic&gt;</code></td><td>Where you develop.</td><td>Create from <code>custom</code>, then open a PR back into <code>custom</code>.</td></tr>
             <tr><td><code>sync/upstream-YYYY-MM-DD</code></td><td>A temporary branch where Matt’s changes meet yours for review.</td><td>Create from <code>custom</code>, merge <code>upstream/main</code> into it, and open a PR into <code>custom</code>. Merge it with a <strong>merge commit</strong>, then delete it.</td></tr>
             <tr><td><code>release/X.Y.Z</code> (optional)</td><td>A version bump only.</td><td>Open a PR into <code>custom</code>, then tag <code>custom</code>.</td></tr>
-            <tr><td>Tag <code><span class="v-plugin">BingBiangBong-skills</span>--vX.Y.Z</code></td><td>A release. Created by <code>claude plugin tag</code>.</td><td>Only on <code>custom</code>. Push one tag at a time, never with <code>--tags</code>.</td></tr>
+            <tr><td>Tag <code>bingbiangbong-skills--vX.Y.Z</code></td><td>A release. Created by <code>claude plugin tag</code>.</td><td>Only on <code>custom</code>. Push one tag at a time, never with <code>--tags</code>.</td></tr>
           </tbody>
         </table></div>
         <p class="small">A PR and a local merge produce the same Git history. A PR gives you one more look at the full diff, plus a record on GitHub. If you prefer local merges, see <a href="#s03-9">03.9</a>.</p>
@@ -315,9 +302,10 @@
       <!-- 02 -->
       <section id="setup" aria-labelledby="setup-heading">
         <div class="section-heading"><span class="step-number">02 /</span><h2 id="setup-heading">One-time setup on this machine</h2></div>
+        <p><strong>Already done here:</strong> 02.1 to 02.4 are in place on this machine (checked 14 December 2026). They are kept for reference. On another computer, start with <a href="#s02-6">02.6</a>.</p>
         <ol class="steps">
           <li id="s02-1">
-            <h4>02.1 · Fix the upstream remote <span class="badge once">once</span></h4>
+            <h4>02.1 · Set the upstream remote <span class="badge once">once</span></h4>
             <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>cd ~/Downloads/skills
 git remote set-url upstream https://github.com/mattpocock/skills.git
 git fetch upstream
@@ -364,7 +352,7 @@ git switch feature/research-skills     <span class="c"># only if you want to con
       <!-- 03 -->
       <section id="ship" aria-labelledby="ship-heading">
         <div class="section-heading"><span class="step-number">03 /</span><h2 id="ship-heading">Ship feature/research-skills into custom</h2></div>
-        <p><strong>Where you are now:</strong> on <code>feature/research-skills</code>, which is one commit ahead of <code>custom</code> (<code>3a13443 change skill name</code>), with two staged changes. These steps take that work into <code>custom</code> so installs pick it up.</p>
+        <p><strong>Done on 13 December 2026:</strong> your plugin identity reached <code>custom</code> through <a href="https://github.com/bingbiangbong/skills/pull/1">PR #1</a> (merge commit <code>6665325</code>). What remains is the first release tag, <a href="#s03-11">03.11</a>. Repeat the other steps whenever this branch has new work to ship.</p>
         <ol class="steps">
           <li id="s03-1">
             <h4>03.1 · See exactly what will ship</h4>
@@ -375,51 +363,43 @@ git log --oneline origin/custom..HEAD    <span class="c"># commits that custom d
 git diff --stat origin/custom...HEAD     <span class="c"># files your commits change relative to custom</span></code></pre></div>
           </li>
           <li id="s03-2">
-            <h4>03.2 · Decide whether this guide lives in the repository</h4>
-            <p>It is staged right now. Either commit it with your changes (do nothing here), or keep it as a local-only file:</p>
-            <div class="code-block"><div class="code-header"><span>Terminal · keep the guide local only</span><button class="copy" type="button">Copy</button></div><pre><code>git restore --staged bingbiangbong-skill.html
-echo "bingbiangbong-skill.html" &gt;&gt; .git/info/exclude
-git status -sb                           <span class="c"># the file no longer appears</span></code></pre></div>
-            <p class="small">Committing it is harmless: the plugin ships the repository folder, and the skills CLI only copies skill folders. Excluding it keeps your fork’s diff against Matt smaller, and <code>claude plugin tag</code> needs a clean working tree.</p>
+            <h4>03.2 · Remember that this guide is in the repository</h4>
+            <p>It was committed with PR #1, so edits to it ship like any other change. <code>claude plugin tag</code> needs a clean working tree, so commit or stash those edits before you tag a release.</p>
           </li>
           <li id="s03-3">
-            <h4>03.3 · Rename the plugin to kebab-case <span class="badge med">recommended</span></h4>
-            <p>Do this before the first release, while nobody has installed it. It changes only the plugin name. The marketplace name <code>BingBiangBong</code> stays the same.</p>
-            <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>sed -i 's/"name": "BingBiangBong-skills"/"name": "bingbiangbong-skills"/' \
-  .claude-plugin/plugin.json .claude-plugin/marketplace.json
-grep -n '"name"' .claude-plugin/plugin.json .claude-plugin/marketplace.json</code></pre></div>
-            <p class="small">Expected: <code>plugin.json</code> line 2 and <code>marketplace.json</code> line 9 now read <code>bingbiangbong-skills</code>. Afterwards, flip the switch at the top of this page so every command shows the new name. The install id becomes <code>bingbiangbong-skills@BingBiangBong</code>, and skills appear as <code>bingbiangbong-skills:tdd</code>. Skip this step if you prefer to keep the current name: Claude Code accepts it.</p>
+            <h4>03.3 · Check the plugin name <span class="badge once">renamed</span></h4>
+            <p>The plugin is now <code>bingbiangbong-skills</code> in both manifests. The marketplace name <code>BingBiangBong</code> stayed the same, so the install id is <code>bingbiangbong-skills@BingBiangBong</code>, and skills appear as <code>bingbiangbong-skills:tdd</code>.</p>
+            <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>grep -n '"name"' .claude-plugin/plugin.json .claude-plugin/marketplace.json</code></pre></div>
+            <p class="small">Expected: <code>plugin.json</code> line 2 and <code>marketplace.json</code> line 9 read <code>bingbiangbong-skills</code>.</p>
           </li>
           <li id="s03-4">
             <h4>03.4 · Validate</h4>
             <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>claude plugin validate .                 <span class="c"># must exit 0</span>
-claude plugin validate . --strict        <span class="c"># read the warnings it lists</span>
+claude plugin validate . --strict        <span class="c"># must also exit 0</span>
 npm ci                                   <span class="c"># once per clone, installs the check tools</span>
 npm run check-frontmatter                <span class="c"># the same check CI runs on pull requests</span>
 diff &lt;(ls -d skills/engineering/*/ skills/productivity/*/ | sed 's|^|./|; s|/$||' | sort) \
      &lt;(jq -r '.skills[]' .claude-plugin/plugin.json | sort) \
   &amp;&amp; echo "plugin.json matches the promoted skills"</code></pre></div>
-            <div class="callout warn"><p><strong>The expected strict result.</strong> After the rename, <code>--strict</code> still exits 1, with one warning: <em>“CLAUDE.md at the plugin root is not loaded as project context.”</em> That comes from Matt’s layout, because <code>CLAUDE.md</code> holds maintainer rules, not plugin context. It is safe to ignore. The <code>ICON_MISSING</code> note under “plugin directory checks” only matters if you submit to the official directory. Anything else in the list needs fixing.</p></div>
+            <div class="callout"><p><strong>The expected strict result.</strong> <code>--strict</code> now exits 0. The old warning about <code>CLAUDE.md</code> is gone, because Matt replaced that file with <code>AGENTS.md</code>. The <code>ICON_MISSING</code> note under “plugin directory checks” does not change the result, and only matters if you submit to the official directory. Any other warning needs fixing.</p></div>
           </li>
           <li id="s03-5">
             <h4>03.5 · Try it before merging</h4>
-            <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>claude plugin disable mattpocock-skills@claude-plugins-official   <span class="c"># avoid two copies while testing</span>
-claude --plugin-dir .                                             <span class="c"># this session only, loads your working copy</span></code></pre></div>
+            <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>claude --plugin-dir .                    <span class="c"># this session only, loads your working copy</span></code></pre></div>
             <p class="small">More testing options are in <a href="#test">section 06</a>.</p>
           </li>
           <li id="s03-6">
             <h4>03.6 · Commit and push the branch</h4>
-            <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git add .claude-plugin/plugin.json .claude-plugin/marketplace.json
-git add bingbiangbong-skill.html          <span class="c"># skip if you chose local-only in 03.2</span>
+            <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git add &lt;paths&gt;
 git status -sb
-git commit -m "Finish BingBiangBong plugin identity"
+git commit -m "&lt;what changed and why&gt;"
 git push                                  <span class="c"># the branch already tracks origin/feature/research-skills</span></code></pre></div>
           </li>
           <li id="s03-7">
             <h4>03.7 · Open a pull request into custom, inside your fork</h4>
             <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>gh pr create -R bingbiangbong/skills -B custom -H feature/research-skills \
-  --title "Research skills: BingBiangBong plugin identity" \
-  --body "Renames the plugin and marketplace to BingBiangBong and removes the upstream owner URL."</code></pre></div>
+  --title "&lt;what changed&gt;" \
+  --body "&lt;why, and how you tested it&gt;"</code></pre></div>
             <p>In the browser, use <a href="https://github.com/bingbiangbong/skills/compare/custom...feature/research-skills">github.com/bingbiangbong/skills/compare/custom...feature/research-skills</a>.</p>
             <div class="callout warn"><p><strong>Check the base repository.</strong> GitHub’s “Compare &amp; pull request” button on a fork defaults to <code>mattpocock/skills</code> : <code>main</code>. Change it to <code>bingbiangbong/skills</code> : <code>custom</code>. A PR opened against Matt’s repository is public there (see <a href="#recover">section 11</a> for how to close it).</p></div>
           </li>
@@ -455,7 +435,7 @@ git fetch --prune</code></pre></div></div>
           </li>
           <li id="s03-11">
             <h4>03.11 · Tag the first release</h4>
-            <p>Version 0.3.2 has never been tagged, so your first release needs no version bump. Follow <a href="#s08-first">08 · First release</a>, then switch your own machine to the fork with <a href="#s09-1">09.1</a>.</p>
+            <p>Version 0.3.2 has never been tagged, so your first release needs no version bump. Follow <a href="#s08-first">08 · First release</a>, then install your fork on this machine with <a href="#s09-1">09.1</a>.</p>
           </li>
         </ol>
       </section>
@@ -514,7 +494,7 @@ git log --oneline --graph --decorate --all -20</code></pre></div>
 └── deprecated/     <span class="c"># retired</span></code></pre></div>
         <div class="callout"><p><strong>New folders are free. Edits to Matt’s files cost you on every sync.</strong> A new skill folder never conflicts with upstream. Editing one of Matt’s <code>SKILL.md</code> files conflicts whenever he edits the same lines. Prefer adding your own research skills, and draft them in <code>skills/in-progress/</code> until they are ready to ship.</p></div>
         <div class="checklist">
-          <h3>Checklist for a promoted skill (from CLAUDE.md)</h3>
+          <h3>Checklist for a promoted skill (from AGENTS.md)</h3>
           <ol>
             <li><code>skills/&lt;bucket&gt;/&lt;name&gt;/SKILL.md</code>, with <code>name</code> and <code>description</code> frontmatter.</li>
             <li><code>agents/openai.yaml</code> with the display name and a short description. For a <strong>user-invoked</strong> skill, also add <code>disable-model-invocation: true</code> to the SKILL.md frontmatter and <code>policy.allow_implicit_invocation: false</code> to the YAML (see <a href="./.agents/invocation.md">.agents/invocation.md</a>).</li>
@@ -561,17 +541,15 @@ scripts/link-skills.sh                         <span class="c"># refresh local s
         <div class="section-heading"><span class="step-number">06 /</span><h2 id="test-heading">Test locally before you merge</h2></div>
         <p>Test each change in a fresh session, with realistic requests, so earlier conversation context does not hide missing instructions.</p>
         <h3>Claude Code: load the working copy for one session</h3>
-        <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>claude plugin disable mattpocock-skills@claude-plugins-official   <span class="c"># while you still have Matt's installed</span>
-cd ~/Downloads/skills
+        <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>cd ~/Downloads/skills
 claude --plugin-dir .
-<span class="c"># inside the session: /plugin to confirm it loaded, then try e.g. /<span class="v-plugin">BingBiangBong-skills</span>:grill-me</span>
-claude plugin enable mattpocock-skills@claude-plugins-official    <span class="c"># afterwards, until you switch in 09.1</span></code></pre></div>
+<span class="c"># inside the session: /plugin to confirm it loaded, then try e.g. /bingbiangbong-skills:grill-me</span></code></pre></div>
         <p class="small"><code>--plugin-dir</code> reads whatever branch you have checked out, with no install and no version bump. Run it from any project directory by passing the full path: <code>claude --plugin-dir ~/Downloads/skills</code>.</p>
         <h3>Codex: add the working copy as a local marketplace</h3>
         <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>codex plugin marketplace add ~/Downloads/skills
-codex plugin add <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong
+codex plugin add bingbiangbong-skills@BingBiangBong
 <span class="c"># start a new Codex session to test</span>
-codex plugin remove <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong
+codex plugin remove bingbiangbong-skills@BingBiangBong
 codex plugin marketplace remove BingBiangBong   <span class="c"># before adding the GitHub source; both use the name BingBiangBong</span></code></pre></div>
         <h3>Symlinks: the maintainer loop</h3>
         <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>scripts/link-skills.sh                         <span class="c"># link skills into ~/.claude/skills and ~/.agents/skills</span>
@@ -628,7 +606,7 @@ git merge --abort</code></pre></div>
               <thead><tr><th>File</th><th>Usual resolution</th></tr></thead>
               <tbody>
                 <tr><td><code>.claude-plugin/plugin.json</code></td><td>Keep your <code>name</code>, <code>version</code>, <code>description</code>, <code>author</code>, and <code>repository</code>. Take Matt’s added, renamed, or removed <code>skills</code> paths. A conflict on the <code>version</code> line is expected every time Matt releases.</td></tr>
-                <tr><td><code>.claude-plugin/marketplace.json</code></td><td>Keep yours: <code>git checkout --ours</code>.</td></tr>
+                <tr><td><code>.claude-plugin/marketplace.json</code></td><td>Keep yours: <code>git checkout --ours</code>. Matt’s copy now has a <code>version</code> line too, so expect a conflict here when he releases. Your version must match <code>plugin.json</code>.</td></tr>
                 <tr><td><code>README.md</code></td><td>Keep your install section, and take Matt’s skill list changes.</td></tr>
                 <tr><td><code>package.json</code>, <code>CHANGELOG.md</code></td><td>Take Matt’s (<code>--theirs</code>) if you release manually. Neither affects your plugin version.</td></tr>
                 <tr><td>A <code>SKILL.md</code> you customized</td><td>Merge by hand: keep your behavior, and adopt his fixes.</td></tr>
@@ -640,6 +618,7 @@ git merge --abort</code></pre></div>
             <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git diff --stat custom -- skills/ .claude-plugin/
 git diff custom -- .claude-plugin/plugin.json
 jq -r '.name, .version' .claude-plugin/plugin.json   <span class="c"># must still be your name and version</span>
+jq -r '.plugins[0].version' .claude-plugin/marketplace.json   <span class="c"># must be the same version</span>
 diff &lt;(ls -d skills/engineering/*/ skills/productivity/*/ | sed 's|^|./|; s|/$||' | sort) \
      &lt;(jq -r '.skills[]' .claude-plugin/plugin.json | sort) \
   &amp;&amp; echo "plugin.json matches the promoted skills"
@@ -679,10 +658,10 @@ git branch -d sync/upstream-2026-11-25
         <div class="checklist">
           <h3>Rules that decide whether users receive anything</h3>
           <ul>
-            <li>The version lives only in <code>.claude-plugin/plugin.json</code>. The marketplace entry has none, so keep it that way.</li>
+            <li>The version lives in two files: <code>.claude-plugin/plugin.json</code> and the plugin entry in <code>.claude-plugin/marketplace.json</code>. Change both together, because <code>claude plugin tag</code> refuses if they differ.</li>
             <li>Claude Code and Codex reinstall only when that version changes. Pushing commits without a version bump reaches nobody who installed the plugin.</li>
             <li>Bump the patch number (0.3.3) for wording fixes, the minor number (0.4.0) for new skills or changed behavior, and the major number for removals and renames.</li>
-            <li>Tags use the <code>claude plugin tag</code> format, <code><span class="v-plugin">BingBiangBong-skills</span>--vX.Y.Z</code>, which never collides with Matt’s <code>v1.3.2</code>-style tags.</li>
+            <li>Tags use the <code>claude plugin tag</code> format, <code>bingbiangbong-skills--vX.Y.Z</code>, which never collides with Matt’s <code>v1.3.2</code>-style tags.</li>
           </ul>
         </div>
 
@@ -691,17 +670,18 @@ git branch -d sync/upstream-2026-11-25
 git pull --ff-only origin custom
 git status -sb                                  <span class="c"># must be clean, or the tag command refuses</span>
 claude plugin tag . --dry-run
-claude plugin tag . -m "<span class="v-plugin">BingBiangBong-skills</span> %s" --push
-gh release create <span class="v-plugin">BingBiangBong-skills</span>--v0.3.2 -R bingbiangbong/skills \
-  --title "<span class="v-plugin">BingBiangBong-skills</span> 0.3.2" --notes "First customized release of BingBiangBong skills."</code></pre></div>
+claude plugin tag . -m "bingbiangbong-skills %s" --push
+gh release create bingbiangbong-skills--v0.3.2 -R bingbiangbong/skills \
+  --title "bingbiangbong-skills 0.3.2" --notes "First customized release of BingBiangBong skills."</code></pre></div>
         <p class="small"><code>claude plugin tag</code> checks that <code>plugin.json</code> and the marketplace entry agree, creates the tag on the current commit, and pushes it to <code>origin</code>. The GitHub release is optional, but it gives you a readable changelog.</p>
 
         <h3>Every later release</h3>
         <div class="code-block"><div class="code-header"><span>Terminal · example 0.3.2 to 0.3.3</span><button class="copy" type="button">Copy</button></div><pre><code>git switch custom
 git pull --ff-only origin custom
 git switch -c release/0.3.3
-sed -i 's/"version": "0.3.2"/"version": "0.3.3"/' .claude-plugin/plugin.json
-jq -r .version .claude-plugin/plugin.json      <span class="c"># prints 0.3.3</span>
+perl -pi -e 's/"version": "0\.3\.2"/"version": "0.3.3"/' \
+  .claude-plugin/plugin.json .claude-plugin/marketplace.json
+grep -n '"version"' .claude-plugin/*.json      <span class="c"># both files show 0.3.3</span>
 claude plugin validate .
 git commit -am "Release 0.3.3"
 git push -u origin release/0.3.3
@@ -711,14 +691,14 @@ gh pr merge release/0.3.3 -R bingbiangbong/skills --merge --delete-branch
 git switch custom
 git pull --ff-only origin custom
 claude plugin tag . --dry-run
-claude plugin tag . -m "<span class="v-plugin">BingBiangBong-skills</span> %s" --push
-gh release create <span class="v-plugin">BingBiangBong-skills</span>--v0.3.3 -R bingbiangbong/skills \
-  --title "<span class="v-plugin">BingBiangBong-skills</span> 0.3.3" --generate-notes</code></pre></div>
+claude plugin tag . -m "bingbiangbong-skills %s" --push
+gh release create bingbiangbong-skills--v0.3.3 -R bingbiangbong/skills \
+  --title "bingbiangbong-skills 0.3.3" --generate-notes</code></pre></div>
         <p class="small"><strong>Shortcut:</strong> bump the version inside the feature or sync PR itself. Then you only need the tag commands after merging.</p>
 
         <h3>Plain Git instead of claude plugin tag</h3>
-        <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git tag -a <span class="v-plugin">BingBiangBong-skills</span>--v0.3.3 -m "<span class="v-plugin">BingBiangBong-skills</span> 0.3.3"
-git push origin <span class="v-plugin">BingBiangBong-skills</span>--v0.3.3     <span class="c"># one tag at a time, never git push --tags</span>
+        <div class="code-block"><div class="code-header"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git tag -a bingbiangbong-skills--v0.3.3 -m "bingbiangbong-skills 0.3.3"
+git push origin bingbiangbong-skills--v0.3.3     <span class="c"># one tag at a time, never git push --tags</span>
 git tag -l '*--v*'                               <span class="c"># your release tags</span>
 git ls-remote --tags origin                      <span class="c"># what GitHub has</span></code></pre></div>
 
@@ -726,7 +706,7 @@ git ls-remote --tags origin                      <span class="c"># what GitHub h
         <div class="table-wrap"><table class="stack">
           <thead><tr><th>Route</th><th>Automatic?</th><th>Manual update</th></tr></thead>
           <tbody>
-            <tr><td>Claude Code plugin</td><td>Off by default for your marketplace. Turn it on in <code>/plugin</code> → Marketplaces → BingBiangBong.</td><td class="wrap"><code>claude plugin marketplace update BingBiangBong</code>, then <code>claude plugin update <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong</code>, then <code>/reload-plugins</code></td></tr>
+            <tr><td>Claude Code plugin</td><td>Off by default for your marketplace. Turn it on in <code>/plugin</code> → Marketplaces → BingBiangBong.</td><td class="wrap"><code>claude plugin marketplace update BingBiangBong</code>, then <code>claude plugin update bingbiangbong-skills@BingBiangBong</code>, then <code>/reload-plugins</code></td></tr>
             <tr><td>Codex plugin</td><td>Refreshes Git marketplaces at startup.</td><td class="wrap"><code>codex plugin marketplace upgrade BingBiangBong</code>, then start a new session</td></tr>
             <tr><td>skills CLI copies</td><td>No.</td><td class="wrap"><code>npx skills@latest update</code>, and re-run <code>add</code> to pick up new skills</td></tr>
             <tr><td>Symlinks</td><td>Follow your checkout.</td><td class="wrap"><code>git pull</code> on the checked-out branch</td></tr>
@@ -737,51 +717,51 @@ git ls-remote --tags origin                      <span class="c"># what GitHub h
       <!-- 09 -->
       <section id="install" aria-labelledby="install-heading">
         <div class="section-heading"><span class="step-number">09 /</span><h2 id="install-heading">Install and update</h2></div>
-        <div class="callout warn"><p><strong>Install only after section 03 is merged into custom.</strong> Every install command reads <code>custom</code>. Until then, it still contains Matt’s <code>mattpocock-skills@mattpocock</code> identity.</p></div>
+        <div class="callout"><p><strong>Your fork is ready to install.</strong> Every install command reads <code>custom</code>, which now has your <code>bingbiangbong-skills</code> identity. Later work on a feature branch reaches users only after you merge it and release a new version.</p></div>
         <div class="callout"><p><strong>Pick one route per agent.</strong> A plugin and loose skill files (skills CLI or symlinks) together give you every skill twice.</p></div>
 
-        <h3 id="s09-1">09.1 · Switch this machine from Matt’s plugin to yours</h3>
-        <div class="code-block"><div class="code-header"><span>Terminal · Claude Code</span><button class="copy" type="button">Copy</button></div><pre><code>claude plugin uninstall mattpocock-skills@claude-plugins-official
-claude plugin marketplace add bingbiangbong/skills
-claude plugin install <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong
+        <h3 id="s09-1">09.1 · Install your plugin on this machine</h3>
+        <div class="code-block"><div class="code-header"><span>Terminal · Claude Code</span><button class="copy" type="button">Copy</button></div><pre><code>claude plugin marketplace add bingbiangbong/skills
+claude plugin install bingbiangbong-skills@BingBiangBong
 claude plugin list
 <span class="c"># in an open session: /reload-plugins (or restart Claude Code)</span></code></pre></div>
+        <p class="small">Matt’s plugin is already uninstalled here. On a computer that still has it, first run <code>claude plugin uninstall mattpocock-skills@claude-plugins-official</code>, or every skill appears twice.</p>
 
         <h3>09.2 · Claude Code reference</h3>
         <div class="code-block"><div class="code-header"><span>Terminal · Claude Code</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># install for your user (default scope)</span>
 claude plugin marketplace add bingbiangbong/skills
-claude plugin install <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong
+claude plugin install bingbiangbong-skills@BingBiangBong
 
 <span class="c"># or in one command</span>
-claude plugin install <span class="v-plugin">BingBiangBong-skills</span> --marketplace bingbiangbong/skills
+claude plugin install bingbiangbong-skills --marketplace bingbiangbong/skills
 
 <span class="c"># share with collaborators through a project's .claude/settings.json</span>
 claude plugin marketplace add bingbiangbong/skills --scope project
-claude plugin install <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong -s project
+claude plugin install bingbiangbong-skills@BingBiangBong -s project
 
 <span class="c"># inspect</span>
 claude plugin list
-claude plugin details <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong
+claude plugin details bingbiangbong-skills@BingBiangBong
 claude plugin marketplace list
 
 <span class="c"># update to your latest release</span>
 claude plugin marketplace update BingBiangBong
-claude plugin update <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong
+claude plugin update bingbiangbong-skills@BingBiangBong
 <span class="c"># then /reload-plugins in a running session</span>
 
 <span class="c"># pin a marketplace to one release tag (it will not move until you re-add it)</span>
-claude plugin marketplace add bingbiangbong/skills#<span class="v-plugin">BingBiangBong-skills</span>--v0.3.2
+claude plugin marketplace add bingbiangbong/skills#bingbiangbong-skills--v0.3.2
 
 <span class="c"># pause, resume, remove</span>
-claude plugin disable <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong
-claude plugin enable  <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong
-claude plugin uninstall <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong
+claude plugin disable bingbiangbong-skills@BingBiangBong
+claude plugin enable  bingbiangbong-skills@BingBiangBong
+claude plugin uninstall bingbiangbong-skills@BingBiangBong
 claude plugin marketplace remove BingBiangBong</code></pre></div>
         <p class="small">To turn on automatic updates, run <code>/plugin</code> in a session, open the <strong>Marketplaces</strong> tab, select BingBiangBong, and enable auto-update. To move a pinned marketplace to a new tag, remove it, add it again with the new tag, and reinstall.</p>
 
         <h3>09.3 · Codex reference</h3>
         <div class="code-block"><div class="code-header"><span>Terminal · Codex CLI</span><button class="copy" type="button">Copy</button></div><pre><code>codex plugin marketplace add bingbiangbong/skills
-codex plugin add <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong
+codex plugin add bingbiangbong-skills@BingBiangBong
 <span class="c"># start a new Codex session</span>
 
 codex plugin marketplace list
@@ -791,10 +771,10 @@ codex plugin list | grep -i bingbiangbong
 codex plugin marketplace upgrade BingBiangBong
 
 <span class="c"># pin to a release tag</span>
-codex plugin marketplace add bingbiangbong/skills --ref <span class="v-plugin">BingBiangBong-skills</span>--v0.3.2
+codex plugin marketplace add bingbiangbong/skills --ref bingbiangbong-skills--v0.3.2
 
 <span class="c"># remove</span>
-codex plugin remove <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong
+codex plugin remove bingbiangbong-skills@BingBiangBong
 codex plugin marketplace remove BingBiangBong</code></pre></div>
 
         <h3>09.4 · skills CLI: editable copies for any agent</h3>
@@ -804,7 +784,7 @@ npx skills@latest add bingbiangbong/skills -a codex -g               <span class
 npx skills@latest add bingbiangbong/skills --skill research -a claude-code
 
 <span class="c"># reproducible install pinned to a release commit</span>
-git rev-parse '<span class="v-plugin">BingBiangBong-skills</span>--v0.3.2^{commit}'             <span class="c"># prints the full SHA</span>
+git rev-parse 'bingbiangbong-skills--v0.3.2^{commit}'             <span class="c"># prints the full SHA</span>
 npx skills@latest add bingbiangbong/skills@&lt;full-sha&gt; -a codex
 
 npx skills@latest list
@@ -828,12 +808,12 @@ gh run list -R bingbiangbong/skills</code></pre></div>
 
         <h3 id="s10-2">10.2 · Manual releases or changesets?</h3>
         <div class="grid-2">
-          <div class="card"><h4>A · Manual, as in section 08 <span class="badge once">recommended</span></h4><p>Bump <code>plugin.json</code>, then tag. Leave <code>package.json</code>, <code>CHANGELOG.md</code>, and <code>.changeset/</code> exactly as Matt has them, so they merge cleanly. Do not run <code>npm run version</code> or <code>npm run check-plugin-version</code>: the latter fails because <code>package.json</code> says 1.3.2.</p></div>
+          <div class="card"><h4>A · Manual, as in section 08 <span class="badge once">recommended</span></h4><p>Bump the version in <code>plugin.json</code> and <code>marketplace.json</code>, then tag. Leave <code>package.json</code>, <code>CHANGELOG.md</code>, and <code>.changeset/</code> exactly as Matt has them, so they merge cleanly. Do not run <code>npm run version</code> or <code>npm run check-plugin-version</code>: the first overwrites your version in both manifests, and the second fails because <code>package.json</code> says 1.3.2.</p></div>
           <div class="card"><h4>B · Changesets</h4><p>Retarget <code>release.yml</code> and <code>check.yml</code> from <code>main</code> to <code>custom</code>. Set <code>baseBranch</code> to <code>custom</code> and the changelog repo to <code>bingbiangbong/skills</code> in <code>.changeset/config.json</code>. Set the <code>package.json</code> name, version (0.3.2), and repository. The catch: every sync brings Matt’s pending <code>.changeset/*.md</code> files, and they would be released under your version.</p></div>
         </div>
 
         <h3 id="s10-3">10.3 · Tell readers how to install your fork</h3>
-        <p>The <code>README.md</code> Installation section (around lines 25 to 95) and <code>.agents/install-block.md</code> still install Matt’s plugin. CLAUDE.md treats <code>install-block.md</code> as the canonical wording, so change it first, then copy it into the README. Expect a small conflict there whenever Matt edits his install text. A minimal replacement:</p>
+        <p>The <code>README.md</code> Installation section (around lines 25 to 108) and <code>.agents/install-block.md</code> still install Matt’s plugin. <code>AGENTS.md</code> treats <code>install-block.md</code> as the canonical wording, so change it first, then copy it into the README. Expect a small conflict there whenever Matt edits his install text. A minimal replacement:</p>
         <div class="code-block"><div class="code-header"><span>Markdown · README.md</span><button class="copy" type="button">Copy</button></div><pre><code>## Installation
 
 A customized fork of [mattpocock/skills](https://github.com/mattpocock/skills).
@@ -843,14 +823,14 @@ Pick one route per agent: installing both gives you every skill twice.
 
 ```bash
 claude plugin marketplace add bingbiangbong/skills
-claude plugin install <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong
+claude plugin install bingbiangbong-skills@BingBiangBong
 ```
 
 **Codex**
 
 ```bash
 codex plugin marketplace add bingbiangbong/skills
-codex plugin add <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong
+codex plugin add bingbiangbong-skills@BingBiangBong
 ```
 
 **Other agents (editable copies, manual updates)**
@@ -885,10 +865,10 @@ gh repo edit bingbiangbong/skills --default-branch custom     <span class="c"># 
             <tr><td>A PR went to <code>mattpocock/skills</code> by mistake</td><td class="wrap"><code>gh pr close &lt;number&gt; -R mattpocock/skills</code>, then recreate it with <code>-R bingbiangbong/skills -B custom</code></td></tr>
             <tr><td>Matt’s <code>v1.x</code> tags ended up locally or on your fork</td><td class="wrap"><code>git tag -l 'v[0-9]*' 'mattpocock-skills@*' | xargs -r git tag -d</code> locally, and <code>git push origin --delete &lt;tag&gt;</code> for each pushed one</td></tr>
             <tr><td>A sync PR shows conflicts on GitHub, because <code>custom</code> moved on</td><td class="wrap"><code>git switch sync/…</code>, then <code>git merge origin/custom</code>, resolve, and <code>git push</code></td></tr>
-            <tr><td>Installed users do not see your change</td><td class="wrap">The version was not bumped (section 08). Then run <code>claude plugin marketplace update BingBiangBong</code>, <code>claude plugin update <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong</code>, and <code>/reload-plugins</code>.</td></tr>
+            <tr><td>Installed users do not see your change</td><td class="wrap">The version was not bumped (section 08). Then run <code>claude plugin marketplace update BingBiangBong</code>, <code>claude plugin update bingbiangbong-skills@BingBiangBong</code>, and <code>/reload-plugins</code>.</td></tr>
             <tr><td>Every skill appears twice</td><td class="wrap"><code>claude plugin list</code>, <code>npx skills@latest list -g</code>, and <code>ls -la ~/.claude/skills ~/.agents/skills</code>. Keep one route and remove the rest.</td></tr>
             <tr><td><code>Plugin "…" not found in marketplace "…"</code></td><td class="wrap">The names in <code>plugin.json</code> and the marketplace plugin entry differ: <code>grep -n '"name"' .claude-plugin/*.json</code></td></tr>
-            <tr><td><code>claude plugin tag</code> refuses</td><td class="wrap">The working tree is dirty (<code>git status</code>), or that version is already tagged (bump the version).</td></tr>
+            <tr><td><code>claude plugin tag</code> refuses</td><td class="wrap">The working tree is dirty (<code>git status</code>), that version is already tagged (bump the version), or the versions in <code>plugin.json</code> and <code>marketplace.json</code> differ.</td></tr>
             <tr><td>GitHub says <code>custom</code> is “ahead of and behind mattpocock:main”</td><td class="wrap">That is normal for a fork. Sync through section 07. Never click “Discard commits”.</td></tr>
           </tbody>
         </table></div>
@@ -928,9 +908,9 @@ gh repo edit bingbiangbong/skills --default-branch custom     <span class="c"># 
             <tr><td>Tag and push</td><td><code>claude plugin tag . --push</code></td></tr>
             <tr><td>GitHub release</td><td><code>gh release create &lt;tag&gt; -R bingbiangbong/skills --generate-notes</code></td></tr>
             <tr><td colspan="2"><strong>Install</strong></td></tr>
-            <tr><td>Claude Code</td><td><code>claude plugin marketplace add bingbiangbong/skills &amp;&amp; claude plugin install <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong</code></td></tr>
-            <tr><td>Claude Code update</td><td><code>claude plugin marketplace update BingBiangBong &amp;&amp; claude plugin update <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong</code></td></tr>
-            <tr><td>Codex</td><td><code>codex plugin marketplace add bingbiangbong/skills &amp;&amp; codex plugin add <span class="v-plugin">BingBiangBong-skills</span>@BingBiangBong</code></td></tr>
+            <tr><td>Claude Code</td><td><code>claude plugin marketplace add bingbiangbong/skills &amp;&amp; claude plugin install bingbiangbong-skills@BingBiangBong</code></td></tr>
+            <tr><td>Claude Code update</td><td><code>claude plugin marketplace update BingBiangBong &amp;&amp; claude plugin update bingbiangbong-skills@BingBiangBong</code></td></tr>
+            <tr><td>Codex</td><td><code>codex plugin marketplace add bingbiangbong/skills &amp;&amp; codex plugin add bingbiangbong-skills@BingBiangBong</code></td></tr>
             <tr><td>Codex update</td><td><code>codex plugin marketplace upgrade BingBiangBong</code></td></tr>
             <tr><td>skills CLI</td><td><code>npx skills@latest add bingbiangbong/skills -a &lt;agent&gt;</code></td></tr>
             <tr><td>Local symlinks</td><td><code>scripts/link-skills.sh</code></td></tr>
@@ -949,7 +929,7 @@ gh repo edit bingbiangbong/skills --default-branch custom     <span class="c"># 
           <a class="reference" href="https://github.com/vercel-labs/skills/blob/main/docs/commands.md">Skills CLI reference<span>Sources, agents, scopes, and commit pins ↗</span></a>
           <a class="reference" href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork">Syncing a fork<span>GitHub documentation ↗</span></a>
           <a class="reference" href="https://git-scm.com/book/en/v2/Git-Tools-Rerere">Git rerere<span>Reuse recorded conflict resolutions ↗</span></a>
-          <a class="reference" href="./CLAUDE.md">CLAUDE.md<span>Repository rules for buckets, docs, and manifests (local file)</span></a>
+          <a class="reference" href="./AGENTS.md">AGENTS.md<span>Repository rules for buckets, docs, and manifests (local file)</span></a>
         </div>
       </section>
     </main>
@@ -959,24 +939,6 @@ gh repo edit bingbiangbong/skills --default-branch custom     <span class="c"># 
   <script>
     document.documentElement.classList.add('js');
     document.getElementById('print-guide').addEventListener('click', () => window.print());
-
-    // Plugin-name switch: rewrites every .v-plugin span, remembered per browser.
-    const STORE_KEY = 'bbb-guide-plugin-name';
-    const switchButtons = document.querySelectorAll('[data-plugin-name]');
-    function applyName(name) {
-      for (const el of document.querySelectorAll('.v-plugin')) el.textContent = name;
-      for (const b of switchButtons) b.setAttribute('aria-pressed', String(b.dataset.pluginName === name));
-    }
-    for (const b of switchButtons) {
-      b.addEventListener('click', () => {
-        applyName(b.dataset.pluginName);
-        try { localStorage.setItem(STORE_KEY, b.dataset.pluginName); } catch {}
-      });
-    }
-    try {
-      const saved = localStorage.getItem(STORE_KEY);
-      if (saved && [...switchButtons].some(b => b.dataset.pluginName === saved)) applyName(saved);
-    } catch {}
 
     for (const button of document.querySelectorAll('.copy')) {
       button.addEventListener('click', async () => {
